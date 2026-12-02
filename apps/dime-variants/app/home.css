@@ -93,7 +93,7 @@
   transform: translateY(6%);
 }
 
-.hx-landing section.hero > div.hero-still img {
+.hx-landing section.hero > div.hero-still :is(img, video) {
   border-radius: 14px;
   box-shadow:
     0 0 0 1px rgb(255 255 255 / 0.12),
@@ -141,7 +141,7 @@
 }
 
 @supports (corner-shape: superellipse(1.25)) {
-  .hx-landing :where(.fcard, .fcard img, .hero-still img, .ambient img) {
+  .hx-landing :where(.fcard, .fcard img, .hero-still img, .hero-still video, .ambient img) {
     corner-shape: superellipse(1.25);
   }
   .hx-landing :where(a, button) {
