@@ -40,7 +40,7 @@ export default function Home() {
             </div>
           </div>
           <div className="enter hero-still mt-9 md:mt-12" style={{ "--i": 2 } as React.CSSProperties}>
-            <UiClip eager anchor="58%" className="max-md:h-auto" poster="/clips/hero-poster.webp" w={3600} h={2040} label="Dime's Ask surface: the cited-answer contract, curated real questions, and the live war-room scenario cards" />
+            <UiClip eager anchor="58%" className="max-md:h-auto" src="/clips/dime-demo-rc.mp4" poster="/clips/hero-poster.webp" w={1440} h={900} label="Dime RC walkthrough: the Ask war-room scenario cards deep-linking a Miami trade build, the draft board, Boston's cap ledger, and a live SQL notebook" />
           </div>
         </section>
 
