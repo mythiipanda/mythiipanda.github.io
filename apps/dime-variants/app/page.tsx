@@ -40,7 +40,7 @@ export default function Home() {
             </div>
           </div>
           <div className="enter hero-still mt-9 md:mt-12" style={{ "--i": 2 } as React.CSSProperties}>
-            <UiClip eager anchor="58%" className="max-md:h-auto" poster="/clips/hero-poster.webp" w={3600} h={2040} label="Dime answering a true-shooting question: tool calls, streamed answer with sources, and the leaders board" />
+            <UiClip eager anchor="58%" className="max-md:h-auto" poster="/clips/hero-poster.webp" w={3600} h={2040} label="Dime's Ask surface: the cited-answer contract, curated real questions, and the live war-room scenario cards" />
           </div>
         </section>
 
@@ -54,10 +54,10 @@ export default function Home() {
           </div>
 
           <div className="fcard grid md:grid-cols-[minmax(0,5fr)_minmax(0,3fr)]">
-            <UiClip className="m-5 self-center max-md:h-auto md:m-10 lg:m-14" w={3207} h={1680} poster="/clips/lineup-poster.webp" label="Dime's lineup study board: five-man net ratings, clutch scoring and the qualified-lineup pool" />
+            <UiClip className="m-5 self-center max-md:h-auto md:m-10 lg:m-14" w={3207} h={1680} poster="/clips/lineup-poster.webp" label="Dime's opponent prep: net-rating edge, rotation shape with on/off splits, and the dated injury report" />
             <div className="order-first flex flex-col justify-center gap-6 p-8 pb-0 md:order-none md:p-16 lg:p-20">
-              <h2 className="title">Judge the lineups</h2>
-              <p className="lede">Net rating for every qualified five-man unit, clutch scoring included.</p>
+              <h2 className="title">Prep the matchup</h2>
+              <p className="lede">The edge, the rotation shape and the injury report for the next opponent — sourced and dated.</p>
             </div>
           </div>
 
