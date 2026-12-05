@@ -1,4 +1,5 @@
 import { DimeMark, GithubMark } from "@/components/mark";
+import ScrollFx from "@/components/stage/ScrollFx";
 import UiClip from "@/components/stage/UiClip";
 import { COUNTS, COVERAGE, README, REPO } from "@/lib/site";
 import "./home.css";
@@ -13,6 +14,8 @@ const sections = [
 export default function Home() {
   return (
     <div className="nx-landing">
+      <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('nx-armed')" }} />
+      <ScrollFx />
       <a href="#evidence" className="skip-link">Skip to content</a>
 
       <div className="notice">
@@ -64,20 +67,20 @@ export default function Home() {
 
         <section id="evidence" className="section section-centered" aria-labelledby="evidence-title">
           <div className="nx-wrap">
-            <h2 id="evidence-title">Every figure is checkable.</h2>
-            <figure className="media feature-media">
+            <h2 id="evidence-title" data-reveal>Every figure is checkable.</h2>
+            <figure className="media feature-media" data-reveal>
               <UiClip flat className="media-fill" src="/clips/trade.mp4" poster="/clips/trade-still.webp" w={1440} h={921} label="Real product footage: the illegal verdict panel with salary resolution for Dončić and Antetokounmpo, apron position, and the hard-cap explanation" />
             </figure>
             <div className="three-col">
-              <div>
+              <div data-reveal>
                 <h3>Illegal to the dollar</h3>
                 <p>Luka for Giannis, straight up: post-trade payroll $209,989,325 against a $209,015,000 first apron, over by exactly $974,325.</p>
               </div>
-              <div>
+              <div data-reveal>
                 <h3>SQL stays attached</h3>
                 <p>The answer keeps the query it ran next to the result, so the logic can be read instead of inferred.</p>
               </div>
-              <div>
+              <div data-reveal>
                 <h3>Rows stay attached</h3>
                 <p>Salary resolution, apron position and source rows sit beside the verdict.</p>
               </div>
@@ -87,26 +90,26 @@ export default function Home() {
 
         <section id="artifacts" className="section" aria-labelledby="artifacts-title">
           <div className="nx-wrap">
-            <h2 id="artifacts-title">The answer becomes a working artifact.</h2>
+            <h2 id="artifacts-title" data-reveal>The answer becomes a working artifact.</h2>
             <div className="three-col intro-grid">
-              <div>
+              <div data-reveal>
                 <h3>Rerun the SQL</h3>
                 <p>Open the notebook, change a cell and rerun it. In the recorded example the table re-renders in 7 milliseconds.</p>
               </div>
-              <div>
+              <div data-reveal>
                 <h3>Follow up in context</h3>
                 <p>Ask “and on the road?” after a scoring split. The pronoun resolves against evidence already on screen.</p>
               </div>
-              <div>
+              <div data-reveal>
                 <h3>Hand off the notebook</h3>
                 <p>SQL, markdown and results travel together into the next review.</p>
               </div>
             </div>
             <div className="duo-media" aria-label="Notebook and follow-up product footage">
-              <figure className="media">
+              <figure className="media" data-reveal>
                 <UiClip flat className="media-fill" src="/clips/notebook.mp4" poster="/clips/notebook-still.webp" w={1440} h={921} label="Real product footage: the compiled notebook open in the editor, SQL cells and markdown, results table re-rendered after a live rerun" />
               </figure>
-              <figure className="media">
+              <figure className="media" data-reveal>
                 <UiClip flat className="media-fill" src="/clips/carryover.mp4" poster="/clips/carryover-still.webp" w={1440} h={921} label="Real product footage: a follow-up question with a pronoun resolving against the evidence rows already on screen" />
               </figure>
             </div>
@@ -116,19 +119,19 @@ export default function Home() {
         <section id="charts" className="section" aria-labelledby="charts-title">
           <div className="nx-wrap">
             <div className="heading-row">
-              <h2 id="charts-title">Charts come from the same rows.</h2>
+              <h2 id="charts-title" data-reveal>Charts come from the same rows.</h2>
               <a href={REPO} className="small-action">Inspect the code</a>
             </div>
             <div className="chart-grid">
-              <figure>
+              <figure data-reveal>
                 <div className="media chart-media"><UiClip eager flat className="media-fill" poster="/clips/gfx-shotchart-poster.webp" w={1440} h={848} label="Real product screenshot: a shot chart with zone detail table, attempts and makes by zone, and league-average deltas" /></div>
                 <figcaption><strong>Shot charts</strong><span>Attempts, makes and league-average deltas by zone.</span></figcaption>
               </figure>
-              <figure>
+              <figure data-reveal>
                 <div className="media chart-media"><UiClip eager flat className="media-fill" poster="/clips/gfx-scatter-poster.webp" w={1440} h={848} label="Real product screenshot: a usage-versus-efficiency scatter with quadrant lines, league-average reference, and the evidence table with provenance" /></div>
                 <figcaption><strong>Scatters</strong><span>Quadrants and reference lines drawn from the cited table.</span></figcaption>
               </figure>
-              <figure>
+              <figure data-reveal>
                 <div className="media chart-media"><UiClip eager flat className="media-fill" poster="/clips/gfx-trend-poster.webp" w={1440} h={848} label="Real product screenshot: a scoring trend line with the game log behind it and a summary artifact of season figures" /></div>
                 <figcaption><strong>Trend lines</strong><span>The game log stays with the chart it produced.</span></figcaption>
               </figure>
@@ -138,21 +141,21 @@ export default function Home() {
 
         <section id="warehouse" className="section" aria-labelledby="warehouse-title">
           <div className="nx-wrap">
-            <h2 id="warehouse-title">A warehouse behind every answer.</h2>
-            <p className="section-lede">The 2026-27 season as it is played, with the history behind it.</p>
+            <h2 id="warehouse-title" data-reveal>A warehouse behind every answer.</h2>
+            <p className="section-lede" data-reveal>The 2026-27 season as it is played, with the history behind it.</p>
             <dl className="stats">
               {COUNTS.map((c) => (
-                <div key={c.label}>
+                <div key={c.label} data-reveal>
                   <dd>{c.n}</dd>
                   <dt>{c.label}</dt>
                 </div>
               ))}
             </dl>
             <div className="warehouse-grid">
-              <figure className="media warehouse-media">
+              <figure className="media warehouse-media" data-reveal>
                 <UiClip flat className="media-fill" src="/clips/warehouse.mp4" poster="/clips/warehouse-still.webp" w={1440} h={921} label="Real product footage: the scoring-leaders answer streaming in with the artifact table of top scorers, exact figures, and sources" />
               </figure>
-              <div className="coverage-block">
+              <div className="coverage-block" data-reveal>
                 <h3>Coverage, by dataset</h3>
                 <dl className="coverage">
                   {COVERAGE.map((c) => (
@@ -169,8 +172,8 @@ export default function Home() {
 
         <section className="final-cta" aria-labelledby="cta-title">
           <div className="nx-wrap">
-            <h2 id="cta-title">Clone Dime. Ask your own question.</h2>
-            <div className="clone-chip" aria-label="git clone https://github.com/mythiipanda/dime.git"><span aria-hidden="true">$</span> git clone https://github.com/mythiipanda/dime.git</div>
+            <h2 id="cta-title" data-reveal>Clone Dime. Ask your own question.</h2>
+            <div data-reveal className="clone-chip" aria-label="git clone https://github.com/mythiipanda/dime.git"><span aria-hidden="true">$</span> git clone https://github.com/mythiipanda/dime.git</div>
             <div className="actions">
               <a href={REPO} className="button button-primary"><GithubMark size={16} />mythiipanda/dime</a>
               <a href={README} className="button button-secondary">Quickstart</a>
