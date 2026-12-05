@@ -263,18 +263,33 @@ body:has(.nx-landing) {
   height: 1.5px;
   border-radius: 2px;
   background: var(--ink);
+  transition: opacity 140ms var(--ease-out), transform 180ms var(--ease-out);
+}
+
+.menu[open] summary span:first-child {
+  transform: translateY(5.5px) rotate(45deg);
+}
+
+.menu[open] summary span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu[open] summary span:last-child {
+  transform: translateY(-5.5px) rotate(-45deg);
 }
 
 .menu-panel {
   position: absolute;
   right: 0;
-  top: 48px;
-  width: 210px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
+  top: 52px;
+  width: calc(100vw - 32px);
+  border: 1px solid rgb(0 0 0 / 0.08);
+  border-radius: 14px;
   background: #ffffff;
-  padding: 6px;
-  box-shadow: 0 12px 32px rgb(0 0 0 / 0.1);
+  padding: 8px;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.04),
+    0 20px 48px -22px rgb(0 0 0 / 0.22);
   transform-origin: top right;
 }
 
@@ -296,11 +311,25 @@ body:has(.nx-landing) {
 
 .menu-panel a {
   display: flex;
-  min-height: 40px;
+  min-height: 44px;
   align-items: center;
   border-radius: 8px;
-  padding-inline: 10px;
+  padding-inline: 12px;
   font-size: 15px;
+  transition: background-color 140ms var(--ease-out);
+}
+
+.menu-panel a:nth-child(5) {
+  margin-top: 6px;
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 8px 8px;
+  padding-top: 6px;
+}
+
+@media (hover: hover) {
+  .menu-panel a:hover {
+    background: rgb(0 0 0 / 0.045);
+  }
 }
 
 .hero {
