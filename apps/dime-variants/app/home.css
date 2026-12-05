@@ -208,6 +208,7 @@ body:has(.hx-landing) {
 }
 
 .hx-landing .hero-still {
+  margin: 0;
   position: relative;
   z-index: 2;
 }
@@ -241,33 +242,130 @@ body:has(.hx-landing) {
   }
 }
 
-.hx-landing .counts {
-  margin: 6px 0 0;
+/* Evidence exhibits: a figure tag in the manner of a paper, because the
+   page is structured as an audit. Small, cobalt, tabular. */
+
+.hx-landing .evidence {
+  position: relative;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hx-landing .fig-tag {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--cobalt-ink);
+}
+
+/* Warehouse band: the Stripe move. Figures large, centered, cobalt ink,
+   on the neutral canvas so the numerals carry the persuasion. */
+
+.hx-landing .warehouse {
+  background: var(--canvas);
+  border-top: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.hx-landing .stats {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 24px;
+}
+
+@media (min-width: 900px) {
+  .hx-landing .stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.hx-landing .stats-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-top: 2px solid color-mix(in srgb, var(--cobalt) 55%, transparent);
+  padding-top: 16px;
+}
+
+.hx-landing .stats-cell .num {
+  margin: 0;
+  font-family: var(--head);
+  font-size: clamp(28px, 3.4vw, 40px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--cobalt-ink);
+}
+
+.hx-landing .stats-cell dt {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+
+.hx-landing .coverage-title {
+  margin: 0;
+  font-family: var(--head);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.hx-landing .coverage {
+  margin: 0;
   display: flex;
   flex-direction: column;
   border-top: 1px solid color-mix(in srgb, var(--cobalt) 22%, var(--line));
 }
 
-.hx-landing .counts-row {
+.hx-landing .coverage-row {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 9px 0;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 0;
   border-bottom: 1px solid var(--line);
 }
 
-.hx-landing .counts-row dt {
-  font-size: 14px;
-  color: var(--ink-2);
+.hx-landing .coverage-row dt {
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--ink);
 }
 
-.hx-landing .counts-row dd {
+.hx-landing .coverage-row dd {
   margin: 0;
-  font-size: 16px;
-  font-weight: 600;
+  font-size: 13.5px;
   font-variant-numeric: tabular-nums;
   color: var(--cobalt-ink);
+}
+
+/* Clone chip: the terminal command as content, dev-tool confidence. */
+
+.hx-landing .clone-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  max-width: 100%;
+  border: 1px solid rgb(255 255 255 / 0.28);
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 14.5px;
+  font-variant-numeric: tabular-nums;
+  color: rgb(255 255 255 / 0.92);
+  background: rgb(0 0 0 / 0.16);
+  white-space: nowrap;
+  overflow-x: auto;
+}
+
+.hx-landing .clone-dollar {
+  color: rgb(255 255 255 / 0.55);
+  margin-right: 6px;
 }
 
 .hx-landing .cta {

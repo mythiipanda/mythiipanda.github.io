@@ -110,6 +110,19 @@ kbd,
   }
 }
 
+.wrap-wide {
+  width: 100%;
+  max-width: 1344px;
+  margin-inline: auto;
+  padding-inline: max(20px, env(safe-area-inset-left)) max(20px, env(safe-area-inset-right));
+}
+
+@media (min-width: 768px) {
+  .wrap-wide {
+    padding-inline: 40px;
+  }
+}
+
 .display {
   margin: 0;
   font-family: var(--font-serif);
