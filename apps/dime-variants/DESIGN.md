@@ -142,3 +142,36 @@ Body text 4.5:1 minimum, large text 3:1. Visible focus ring in the accent.
 Keyboard navigable, skip link first. Touch targets 44px. Videos carry
 `aria-label` descriptions; images carry alt text that names the content.
 `prefers-reduced-motion` stills all autoplay.
+
+## Structural decisions (2026 deep rebuild)
+
+Decisions made after studying linear.app, stripe.com, notion.com, cursor.com,
+and devin.ai in depth (notes in the session's landing-study-notes.md):
+
+1. **The page is structured as an audit.** The one thing Dime does that
+   nothing else does is produce a number you can check: the SQL, the source
+   rows, the exact arithmetic. So the page itself sequences claim, exhibit,
+   figures, mirroring the product's own answer shape. A skeptical analyst
+   should be able to treat the marketing page the way they treat the product.
+2. **Evidence carries figure labels** ("Fig. 1" through "Fig. 4"), in the
+   manner of Linear's numbered principles and an academic paper's exhibits.
+   The label is content, not ornament: it tells the reader the footage is
+   being entered as evidence. This is the sanctioned exception to the
+   no-section-numbers rule; figure labels attach to media, never to sections.
+3. **The warehouse numbers are a Stripe-style big-number band**, not a side
+   table: large cobalt tabular numerals on the neutral canvas, each with a
+   hairline cobalt top rule. Numbers are the persuasion device for this
+   audience; they get display scale.
+4. **Coverage is a table of exact season spans** beside the warehouse
+   footage. Skeptical analysts check coverage before anything else.
+5. **The close carries the clone command as content** (Vercel's
+   terminal-as-copy confidence), set in IBM Plex Sans per the no-monospace
+   rule, in a quiet dark chip on the cobalt field.
+6. **Evidence sections use a wider measure** (1344px) than the hero and
+   close (1200px). Product footage must read at Linear scale: the media is
+   the argument, and small media reads as a lack of confidence.
+7. Word budget per section: one sentence-case claim heading, at most two
+   sentences of copy. No third sentence unless it carries a figure.
+8. Multiturn carryover is the fourth exhibit, completing the five
+   capabilities the contract lists; copy uses a quoted example follow-up
+   rather than an abstract description.
