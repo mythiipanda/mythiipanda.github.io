@@ -30,7 +30,7 @@ export default function Home() {
             <h1 className="display enter max-w-[16ch]">Ask the basketball question. Dime shows the work.</h1>
             <div className="enter flex flex-col items-center gap-6" style={{ "--i": 1 } as React.CSSProperties}>
               <p className="lede mx-auto">
-                Dime is an open-source NBA analyst that runs on your machine. Ask in plain English. Dime writes the SQL and runs it against a local warehouse with the in-progress 2026-27 season. Every figure comes with its source rows.
+                An open-source NBA analyst that runs on your machine. Every figure comes with its source rows.
               </p>
               <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-3">
                 <a href={REPO} className="btn btn-primary">
@@ -43,7 +43,6 @@ export default function Home() {
           </div>
           <div className="enter hero-still mt-10 md:mt-14" style={{ "--i": 2 } as React.CSSProperties}>
             <UiClip eager className="max-md:h-auto" src="/clips/hero.mp4" poster="/clips/hero-still.webp" w={1600} h={1024} label="Real product footage: the trade legality answer streaming in, with the illegal verdict panel showing the first-apron hard cap" />
-            <p className="caption">The Dončić-for-Antetokounmpo verdict streaming in real time, from one continuous 34-minute recording.</p>
           </div>
         </section>
 
@@ -52,10 +51,7 @@ export default function Home() {
             <div className="flex flex-col gap-5">
               <h2 className="title">A trade verdict you can <span className="accent">audit to the dollar</span></h2>
               <p className="body-copy">
-                Luka Dončić for Giannis Antetokounmpo, straight up: illegal. Post-trade payroll is $209,989,325 against a first apron of $209,015,000. The expanded traded player exception and its hard-cap chain put the deal over by exactly $974,325.
-              </p>
-              <p className="body-copy">
-                Dime states the rule that decides the trade, the figures behind the rule, and the source rows. The math is there for you to check.
+                Luka for Giannis, straight up: illegal. Post-trade payroll $209,989,325 against a $209,015,000 first apron — over by exactly $974,325.
               </p>
             </div>
             <UiClip className="max-md:h-auto" src="/clips/trade.mp4" poster="/clips/trade-still.webp" w={1440} h={921} label="Real product footage: the illegal verdict panel with salary resolution for Dončić and Antetokounmpo, apron position, and the hard-cap explanation" />
@@ -66,10 +62,7 @@ export default function Home() {
             <div className="flex flex-col gap-5">
               <h2 className="title">The answer becomes a <span className="accent">notebook you can rerun</span></h2>
               <p className="body-copy">
-                Dime compiles each analysis into SQL cells and markdown. Open the notebook, change the query, and rerun the cell. The results table re-renders in 7 milliseconds.
-              </p>
-              <p className="body-copy">
-                Notebooks persist as objects, so a reload lands on the completed answer, not a chat scrollback.
+                Open the editor, change the SQL, rerun the cell. Results re-render in 7 milliseconds.
               </p>
             </div>
           </div>
@@ -78,7 +71,7 @@ export default function Home() {
             <div className="flex max-w-[640px] flex-col gap-5">
               <h2 className="title">Charts built from the <span className="accent">same rows as the answer</span></h2>
               <p className="body-copy">
-                Dime mints shot charts, scatters with quadrant and reference lines, trend lines, and percentile ladders inline. Each artifact comes from the rows the answer cites, with sources, provenance, and a data-table view of the numbers underneath.
+                Shot charts, scatters, trend lines — minted inline from the rows the answer cites.
               </p>
             </div>
             <div className="gfx-grid">
@@ -92,7 +85,7 @@ export default function Home() {
             <div className="flex flex-col gap-5">
               <h2 className="title">A warehouse that <span className="accent">keeps up with the season</span></h2>
               <p className="body-copy">
-                The 2026-27 season is in the warehouse as it is played, with historical depth behind it. Figures come back exact and source rows stay attached, so every claim is one click from its evidence.
+                The current season as it is played, with historical depth behind it. Every claim one click from its evidence.
               </p>
               <dl className="counts">
                 {COUNTS.map((c) => (
@@ -106,15 +99,6 @@ export default function Home() {
             <UiClip className="max-md:h-auto" src="/clips/warehouse.mp4" poster="/clips/warehouse-still.webp" w={1440} h={921} label="Real product footage: the scoring-leaders answer streaming in with the artifact table of top scorers, exact figures, and sources" />
           </div>
 
-          <div className="feat grid items-center gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-14">
-            <UiClip className="max-lg:order-last max-md:h-auto" src="/clips/carryover.mp4" poster="/clips/carryover-still.webp" w={1440} h={921} label="Real product footage: the follow-up question 'And how many of those players are in each conference?' resolving against the previous answer and returning a sourced breakdown" />
-            <div className="flex flex-col gap-5">
-              <h2 className="title">Follow-ups remember what <span className="accent">“those players”</span> means</h2>
-              <p className="body-copy">
-                “And how many of those players are in each conference?” You can ask it without restating the thread. The pronoun resolves against the previous answer’s evidence rows, and the breakdown comes back with the same sources attached.
-              </p>
-            </div>
-          </div>
         </section>
 
         <section className="cta">
