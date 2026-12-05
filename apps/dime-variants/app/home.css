@@ -11,6 +11,7 @@ body:has(.nx-landing) {
   --ink-3: rgb(0 0 0 / 0.56);
   --line: rgb(0 0 0 / 0.09);
   --accent: #617568;
+  --focus-ring: rgb(97 117 104 / 0.72);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   color: var(--ink);
   background: var(--paper);
@@ -20,6 +21,7 @@ body:has(.nx-landing) {
   letter-spacing: 0;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .nx-landing *,
@@ -33,18 +35,18 @@ body:has(.nx-landing) {
   text-decoration: none;
 }
 
-.nx-landing a:focus-visible,
-.nx-landing summary:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 3px;
-  border-radius: 6px;
+.nx-landing :where(a, button, summary, input, select, textarea, video, audio, details, [tabindex]):focus {
+  outline: none;
 }
 
-.nx-landing .button:focus-visible,
-.nx-landing .nav-cta:focus-visible,
-.nx-landing .small-action:focus-visible,
-.nx-landing .notice-pill:focus-visible {
-  border-radius: 999px;
+.nx-landing :where(a, button, summary, input, select, textarea, video, audio, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.nx-landing :where(a, button, summary, input, select, textarea, video, audio, [tabindex]):focus:not(:focus-visible) {
+  outline: none;
+  box-shadow: none;
 }
 
 .nx-landing ::selection {
