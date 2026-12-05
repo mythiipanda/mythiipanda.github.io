@@ -61,7 +61,7 @@ export default function Home() {
             </div>
           </div>
           <figure className="nx-wrap media hero-media">
-            <UiClip eager flat className="media-fill" src="/clips/hero.mp4" poster="/clips/hero-still.webp" w={1600} h={1024} label="Real product footage: the trade legality answer streaming in, with the illegal verdict panel showing the first-apron hard cap" />
+            <UiClip eager flat className="media-fill" src="/clips/hero.mp4" poster="/clips/hero-still.webp" w={2560} h={1638} label="Real product footage: the trade legality answer streaming in, with the illegal verdict panel showing the first-apron hard cap" />
           </figure>
         </section>
 
@@ -69,7 +69,7 @@ export default function Home() {
           <div className="nx-wrap">
             <h2 id="evidence-title" data-reveal>Every figure is checkable.</h2>
             <figure className="media feature-media" data-reveal>
-              <UiClip flat className="media-fill" src="/clips/trade.mp4" poster="/clips/trade-still.webp" w={1440} h={921} label="Real product footage: the illegal verdict panel with salary resolution for Dončić and Antetokounmpo, apron position, and the hard-cap explanation" />
+              <UiClip flat className="media-fill" src="/clips/trade.mp4" poster="/clips/trade-still.webp" w={2560} h={1638} label="Real product footage: the illegal verdict panel with salary resolution for Dončić and Antetokounmpo, apron position, and the hard-cap explanation" />
             </figure>
             <div className="three-col">
               <div data-reveal>
@@ -107,10 +107,10 @@ export default function Home() {
             </div>
             <div className="duo-media" aria-label="Notebook and follow-up product footage">
               <figure className="media" data-reveal>
-                <UiClip flat className="media-fill" src="/clips/notebook.mp4" poster="/clips/notebook-still.webp" w={1440} h={921} label="Real product footage: the compiled notebook open in the editor, SQL cells and markdown, results table re-rendered after a live rerun" />
+                <UiClip flat className="media-fill" src="/clips/notebook.mp4" poster="/clips/notebook-still.webp" w={2560} h={1638} label="Real product footage: the compiled notebook open in the editor, SQL cells and markdown, results table re-rendered after a live rerun" />
               </figure>
               <figure className="media" data-reveal>
-                <UiClip flat className="media-fill" src="/clips/carryover.mp4" poster="/clips/carryover-still.webp" w={1440} h={921} label="Real product footage: a follow-up question with a pronoun resolving against the evidence rows already on screen" />
+                <UiClip flat className="media-fill" src="/clips/carryover.mp4" poster="/clips/carryover-still.webp" w={2560} h={1638} label="Real product footage: a follow-up question with a pronoun resolving against the evidence rows already on screen" />
               </figure>
             </div>
           </div>
@@ -153,7 +153,7 @@ export default function Home() {
             </dl>
             <div className="warehouse-grid">
               <figure className="media warehouse-media" data-reveal>
-                <UiClip flat className="media-fill" src="/clips/warehouse.mp4" poster="/clips/warehouse-still.webp" w={1440} h={921} label="Real product footage: the scoring-leaders answer streaming in with the artifact table of top scorers, exact figures, and sources" />
+                <UiClip flat className="media-fill" src="/clips/warehouse.mp4" poster="/clips/warehouse-still.webp" w={2560} h={1638} label="Real product footage: the scoring-leaders answer streaming in with the artifact table of top scorers, exact figures, and sources" />
               </figure>
               <div className="coverage-block" data-reveal>
                 <h3>Coverage, by dataset</h3>
