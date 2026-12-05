@@ -67,17 +67,18 @@ Dime cobalt is `#2458F5`, with `#1642C8` for depth, `#2F63F7` for the light
 end of the tonal ramp, `#1748D8` for small cobalt numerals, and `#EEF3FF`
 for cobalt-tinted hover fills.
 
-It is first-class brand color: the hero and closing section use a deep cobalt
-field, section headings reserve cobalt for the operative claim, warehouse
-figures may set in cobalt ink, and actions/focus use the same hue. Neutral
-layered backgrounds (`page`, `canvas`, `surface`, `inset`) carry the evidence
-sections between those two brand moments; ink tokens carry body text.
+It is first-class brand color: the page alternates full-bleed light and
+cobalt bands top to bottom, hero cobalt, closing cobalt, evidence sections
+swapping light and cobalt strictly in turn. On cobalt bands headings set in
+white with the operative claim in a light cobalt tint, body copy in white at
+85%. Warehouse figures set in cobalt ink on the light band. Actions and
+focus use the same hue.
 
 The hero and closing may use one narrow tonal cobalt ramp (`#2F63F7` through
 `#2458F5` to `#1642C8`). It should read as depth in one color, never as a
-multicolor marketing gradient. White type is permitted only in those two
-compact brand fields; the long-form evidence sections stay light so the
-product footage remains the loudest object on the canvas.
+multicolor marketing gradient. Bands are contiguous full-bleed stripes with one shared padding rhythm;
+spacing tokens, not hairlines, separate the stripes. Product footage remains
+the loudest object on every band.
 
 Hard rejects, inherited from the product contract: decorative multicolor
 gradients, glows, noise textures, glass, ornamental shadows, blob geometry,
@@ -153,11 +154,10 @@ and devin.ai in depth (notes in the session's landing-study-notes.md):
    rows, the exact arithmetic. So the page itself sequences claim, exhibit,
    figures, mirroring the product's own answer shape. A skeptical analyst
    should be able to treat the marketing page the way they treat the product.
-2. **Evidence carries figure labels** ("Fig. 1" through "Fig. 4"), in the
-   manner of Linear's numbered principles and an academic paper's exhibits.
-   The label is content, not ornament: it tells the reader the footage is
-   being entered as evidence. This is the sanctioned exception to the
-   no-section-numbers rule; figure labels attach to media, never to sections.
+2. **Evidence carries no figure labels.** The "Fig. N" device was tried and
+   rejected: it read as decoration rather than evidence. The footage speaks
+   for itself; the audit structure is carried by the sequencing of claim and
+   exhibit, not by numbering. No section numbers, no figure numbers.
 3. **The warehouse numbers are a Stripe-style big-number band**, not a side
    table: large cobalt tabular numerals on the neutral canvas, each with a
    hairline cobalt top rule. Numbers are the persuasion device for this
