@@ -18,8 +18,13 @@ export default function ScrollFx() {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape" && menu?.open) menu.open = false;
     };
+    const onMenuClick = (event: MouseEvent) => {
+      if (!menu) return;
+      if ((event.target as Element).closest("a")) menu.open = false;
+    };
     document.addEventListener("pointerdown", onPointerDown);
     document.addEventListener("keydown", onKeyDown);
+    menu?.addEventListener("click", onMenuClick);
 
     const targets = document.querySelectorAll("[data-reveal]");
     let observer: IntersectionObserver | undefined;
@@ -44,6 +49,7 @@ export default function ScrollFx() {
       window.removeEventListener("scroll", onScroll);
       document.removeEventListener("pointerdown", onPointerDown);
       document.removeEventListener("keydown", onKeyDown);
+      menu?.removeEventListener("click", onMenuClick);
       observer?.disconnect();
     };
   }, []);
