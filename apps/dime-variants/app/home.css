@@ -11,6 +11,7 @@ body:has(.nx-landing) {
   --ink-3: rgb(0 0 0 / 0.56);
   --line: rgb(0 0 0 / 0.09);
   --accent: #617568;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   color: var(--ink);
   background: var(--paper);
   font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -34,8 +35,15 @@ body:has(.nx-landing) {
 
 .nx-landing a:focus-visible,
 .nx-landing summary:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--ink);
   outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.nx-landing .button:focus-visible,
+.nx-landing .nav-cta:focus-visible,
+.nx-landing .small-action:focus-visible,
+.nx-landing .notice-pill:focus-visible {
   border-radius: 999px;
 }
 
@@ -156,6 +164,7 @@ body:has(.nx-landing) {
   border-radius: 999px;
   padding: 2px 12px;
   color: var(--ink);
+  transition: background-color 160ms var(--ease-out);
 }
 
 @media (hover: hover) {
@@ -188,6 +197,7 @@ body:has(.nx-landing) {
   padding: 4px 12px !important;
   background: rgb(0 0 0 / 0.05);
   font-weight: 500;
+  transition: background-color 240ms var(--ease-out), color 240ms var(--ease-out) !important;
 }
 
 .menu {
@@ -206,6 +216,13 @@ body:has(.nx-landing) {
   gap: 4px;
   border-radius: 999px;
   list-style: none;
+  transition: background-color 160ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .menu summary:hover {
+    background: rgb(0 0 0 / 0.045);
+  }
 }
 
 .menu summary::-webkit-details-marker {
@@ -229,6 +246,23 @@ body:has(.nx-landing) {
   background: #ffffff;
   padding: 6px;
   box-shadow: 0 12px 32px rgb(0 0 0 / 0.1);
+  transform-origin: top right;
+}
+
+.menu[open] .menu-panel {
+  animation: menu-in 160ms var(--ease-out);
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .menu-panel a {
@@ -290,11 +324,12 @@ body:has(.nx-landing) {
   font-weight: 500;
   line-height: 24px;
   white-space: nowrap;
-  transition: background-color 150ms ease, transform 120ms ease;
+  transition: background-color 180ms var(--ease-out), transform 140ms var(--ease-out);
 }
 
 .button:active {
-  transform: scale(0.98);
+  transform: scale(0.975);
+  transition-duration: 90ms;
 }
 
 .nx-landing .button-primary {
@@ -424,6 +459,18 @@ body:has(.nx-landing) {
   padding-inline: 15px;
   font-size: 14px;
   font-weight: 500;
+  transition: background-color 180ms var(--ease-out), transform 140ms var(--ease-out);
+}
+
+.nx-landing .small-action:active {
+  transform: scale(0.97);
+  transition-duration: 90ms;
+}
+
+@media (hover: hover) {
+  .nx-landing .small-action:hover {
+    background: rgb(0 0 0 / 0.82);
+  }
 }
 
 .chart-grid {
@@ -570,6 +617,14 @@ body:has(.nx-landing) {
   font-size: 13px;
   line-height: 20px;
   white-space: nowrap;
+  transition: border-color 180ms var(--ease-out), color 180ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .clone-chip:hover {
+    border-color: rgb(0 0 0 / 0.2);
+    color: var(--ink);
+  }
 }
 
 .clone-chip span {
@@ -640,6 +695,15 @@ footer {
   .notice a:hover {
     text-decoration: underline;
     text-underline-offset: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nx-landing *,
+  .nx-landing *::before,
+  .nx-landing *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
