@@ -173,7 +173,7 @@ export default function Home() {
         <section className="final-cta" aria-labelledby="cta-title">
           <div className="nx-wrap">
             <h2 id="cta-title" data-reveal>Clone Dime. Ask your own question.</h2>
-            <div data-reveal className="clone-chip" aria-label="git clone https://github.com/mythiipanda/dime.git"><span aria-hidden="true">$</span> git clone https://github.com/mythiipanda/dime.git</div>
+            <div data-reveal className="clone-chip" aria-label="git clone https://github.com/mythiipanda/dime.git"><span aria-hidden="true">$</span><span className="clone-command"><span className="clone-verb">git clone</span> <span className="clone-url">https://github.com/mythiipanda/dime.git</span></span></div>
             <div className="actions">
               <a href={REPO} className="button button-primary"><GithubMark size={16} />mythiipanda/dime</a>
               <a href={README} className="button button-secondary">Quickstart</a>
