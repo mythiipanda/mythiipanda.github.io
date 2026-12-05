@@ -55,16 +55,6 @@ body:has(.hx-landing) {
 .hx-landing .hero {
   position: relative;
   isolation: isolate;
-}
-
-.hx-landing .hero::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  top: 0;
-  bottom: clamp(148px, 13vw, 188px);
-  left: calc(50% - 50vw);
-  width: 100vw;
   background: linear-gradient(168deg, var(--cobalt-bright) 0%, var(--cobalt) 48%, var(--cobalt-deep) 100%);
 }
 
@@ -122,13 +112,13 @@ body:has(.hx-landing) {
   font-weight: 600;
 }
 
-.hx-landing .caption {
-  margin: 14px auto 0;
-  max-width: 640px;
-  text-align: center;
-  font-size: 13.5px;
-  line-height: 1.5;
-  color: var(--ink-2);
+.hx-landing .btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  column-gap: 20px;
+  row-gap: 14px;
 }
 
 .hx-landing .btn {
@@ -138,7 +128,7 @@ body:has(.hx-landing) {
   justify-content: center;
   gap: 8px;
   border-radius: 999px;
-  padding-inline: 20px;
+  padding-inline: 22px;
   font-size: 15px;
   font-weight: 500;
   line-height: 1;
@@ -207,6 +197,40 @@ body:has(.hx-landing) {
   outline-color: #ffffff;
 }
 
+.hx-landing .band {
+  padding-block: 72px;
+}
+
+@media (min-width: 768px) {
+  .hx-landing .band {
+    padding-block: 104px;
+  }
+}
+
+.hx-landing .band-light {
+  background: var(--page);
+}
+
+.hx-landing .band-cobalt {
+  background: var(--cobalt);
+}
+
+.hx-landing .band-cobalt .title {
+  color: #ffffff;
+}
+
+.hx-landing .band-cobalt .title .accent {
+  color: #b9ccff;
+}
+
+.hx-landing .band-cobalt .body-copy {
+  color: rgb(255 255 255 / 0.85);
+}
+
+.hx-landing .band-cobalt a:focus-visible {
+  outline-color: #ffffff;
+}
+
 .hx-landing .hero-still {
   margin: 0;
   position: relative;
@@ -242,23 +266,11 @@ body:has(.hx-landing) {
   }
 }
 
-/* Evidence exhibits: a figure tag in the manner of a paper, because the
-   page is structured as an audit. Small, cobalt, tabular. */
-
 .hx-landing .evidence {
   position: relative;
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-}
-
-.hx-landing .fig-tag {
-  font-size: 12.5px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  font-variant-numeric: tabular-nums;
-  color: var(--cobalt-ink);
 }
 
 /* Warehouse band: the Stripe move. Figures large, centered, cobalt ink,
@@ -266,8 +278,6 @@ body:has(.hx-landing) {
 
 .hx-landing .warehouse {
   background: var(--canvas);
-  border-top: 1px solid var(--line-soft);
-  border-bottom: 1px solid var(--line-soft);
 }
 
 .hx-landing .stats {
