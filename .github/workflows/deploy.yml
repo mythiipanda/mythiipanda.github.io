@@ -29,6 +29,7 @@ jobs:
       - run: |
           touch dist/.nojekyll
           echo deploytest > dist/dime/deploytest.txt
+          echo roottest > dist/roottest.txt
           ls dist dist/dime
       - uses: actions/upload-pages-artifact@v3
         with:
