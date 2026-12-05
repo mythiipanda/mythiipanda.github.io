@@ -384,10 +384,13 @@ body:has(.nx-landing) {
 .media {
   margin: 0;
   overflow: hidden;
-  border: 1px solid rgb(0 0 0 / 0.1);
-  border-radius: 16px;
+  border: 1px solid rgb(0 0 0 / 0.085);
+  border-radius: 10px;
   background: #ffffff;
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.045),
+    0 18px 48px -28px rgb(0 0 0 / 0.18),
+    0 42px 90px -58px rgb(0 0 0 / 0.16);
 }
 
 .media-fill {
@@ -513,7 +516,7 @@ body:has(.nx-landing) {
 }
 
 .chart-media {
-  border-radius: 12px;
+  border-radius: 8px;
 }
 
 .chart-grid figcaption {
@@ -580,7 +583,7 @@ body:has(.nx-landing) {
 }
 
 .warehouse-media {
-  border-radius: 12px;
+  border-radius: 10px;
 }
 
 .coverage-block h3 {
@@ -817,7 +820,7 @@ footer {
   }
 
   .media {
-    border-radius: 12px;
+    border-radius: 8px;
   }
 
   .hero-media .media-fill {
