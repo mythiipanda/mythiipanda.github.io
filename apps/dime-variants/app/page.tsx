@@ -107,7 +107,7 @@ export default function Home() {
             </div>
             <div className="duo-media" aria-label="Notebook and follow-up product footage">
               <figure className="media" data-reveal>
-                <UiClip flat className="media-fill" src="/clips/notebook.mp4" poster="/clips/notebook-still.webp" w={2560} h={1638} label="Real product footage: the compiled notebook open in the editor, SQL cells and markdown, results table re-rendered after a live rerun" />
+                <UiClip flat className="media-fill" src="/clips/notebook.mp4" poster="/clips/notebook-still.webp" w={2200} h={1408} label="Real product footage: the compiled notebook open in the editor, SQL cells and markdown, results table re-rendered after a live rerun" />
               </figure>
               <figure className="media" data-reveal>
                 <UiClip flat className="media-fill" src="/clips/carryover.mp4" poster="/clips/carryover-still.webp" w={2560} h={1638} label="Real product footage: a follow-up question with a pronoun resolving against the evidence rows already on screen" />
