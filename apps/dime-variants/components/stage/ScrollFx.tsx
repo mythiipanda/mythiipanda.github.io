@@ -11,6 +11,16 @@ export default function ScrollFx() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
 
+    const menu = document.querySelector<HTMLDetailsElement>(".menu");
+    const onPointerDown = (event: PointerEvent) => {
+      if (menu?.open && !menu.contains(event.target as Node)) menu.open = false;
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && menu?.open) menu.open = false;
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+
     const targets = document.querySelectorAll("[data-reveal]");
     let observer: IntersectionObserver | undefined;
     if ("IntersectionObserver" in window) {
@@ -32,6 +42,8 @@ export default function ScrollFx() {
 
     return () => {
       window.removeEventListener("scroll", onScroll);
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
       observer?.disconnect();
     };
   }, []);

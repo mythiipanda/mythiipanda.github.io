@@ -122,6 +122,17 @@ body:has(.nx-landing) {
   white-space: nowrap;
 }
 
+.notice a span {
+  display: inline-block;
+  transition: transform 180ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .notice a:hover span {
+    transform: translateX(2px);
+  }
+}
+
 .nav-shell {
   position: sticky;
   top: 0;
@@ -615,6 +626,7 @@ body:has(.nx-landing) {
   margin-inline: auto;
   font-size: clamp(40px, 5.56vw, 80px);
   line-height: 1;
+  letter-spacing: -0.045em;
 }
 
 .clone-chip {
@@ -873,6 +885,7 @@ footer {
   .final-cta h2 {
     font-weight: 600;
     font-size: 40px;
+    letter-spacing: -0.038em;
   }
 
   footer {
@@ -947,5 +960,17 @@ footer {
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+@media (hover: hover) {
+  .brand,
+  .footer-brand {
+    transition: opacity 160ms var(--ease-out);
+  }
+
+  .brand:hover,
+  .footer-brand:hover {
+    opacity: 0.62;
   }
 }
