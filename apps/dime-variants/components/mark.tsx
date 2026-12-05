@@ -1,4 +1,4 @@
-export function DimeMark({ size = 20 }: { size?: number }) {
+export function DimeMark({ size = 20, color = "#2458F5" }: { size?: number; color?: string }) {
   return (
     <svg width={size} height={size} viewBox="296 204 428 552" preserveAspectRatio="xMaxYMid meet" fill="none" aria-hidden="true">
       <defs>
@@ -6,9 +6,9 @@ export function DimeMark({ size = 20 }: { size?: number }) {
           <circle cx="478" cy="573" r="176" />
         </clipPath>
       </defs>
-      <path fill="#2458F5" d="M577 300 L718 210 L718 748 L577 748 Z" />
-      <path fill="#2458F5" fillRule="evenodd" d="M478 397 a176 176 0 1 0 0 352 a176 176 0 1 0 0 -352 Z M478 467 a106 106 0 1 1 0 212 a106 106 0 1 1 0 -212 Z" />
-      <g stroke="#2458F5" strokeWidth="16" fill="none" clipPath="url(#dime-bowl)">
+      <path fill={color} d="M577 300 L718 210 L718 748 L577 748 Z" />
+      <path fill={color} fillRule="evenodd" d="M478 397 a176 176 0 1 0 0 352 a176 176 0 1 0 0 -352 Z M478 467 a106 106 0 1 1 0 212 a106 106 0 1 1 0 -212 Z" />
+      <g stroke={color} strokeWidth="16" fill="none" clipPath="url(#dime-bowl)">
         <path d="M495 565 C505 495 510 445 522 398" />
         <path d="M495 565 C435 555 372 545 312 560" />
         <path d="M495 565 C528 548 562 525 592 488" />

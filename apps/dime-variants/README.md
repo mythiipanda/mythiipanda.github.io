@@ -10,27 +10,16 @@ BASE_PATH=/dime-site npm run build   # writes out/, serve it under /dime-site/ t
 
 ## Design system
 
-The page is built from [Beautiful UI](https://github.com/slev12397/beautiful-ui) (MIT), vendored rather than installed:
+The page is a monochrome Notion-derived layout. `app/home.css` owns the landing system: white canvas, black type, warm gray fills, one quiet sage accent, a 1252px desktop measure, 64px sticky navigation, centered 80px hero type, pill actions, 160px desktop section rhythm and a quiet footer. The reverse-engineering measurements live in `/NOTION-REA.md`.
 
-- `app/beautiful.css` is its foundation stylesheet (tokens, Tailwind v4 theme, primitive styles, reduced-motion fallbacks), with the fonts remapped.
-- `components/beautiful/primitives/` holds the primitives the page uses: `PromptBar`, `SidebarNav`, `ThinkingState`, `ToolChips`, `CodeBlock`, `RecordsTable`, `LoadingState`, `GlideMenu`. `icons.tsx` swaps the paid icon set for lucide.
-- `components/beautiful/DimeHarness.tsx` is Beautiful UI's harness mockup with Dime scenarios. It is the hero, and it is interactive: five scripted questions, one autoplays.
-- `components/exhibits/` holds the feature exhibits that are not Beautiful UI primitives: the player card and the lineup and clutch boards. They show what the product does with real rows; none of them is the product's own component.
-- `app/globals.css` is the landing layer: warm light tokens for the page, the serif display type, buttons, the window frame. The harness opts into the dark tokens with a scoped `.dark` class.
-
-Type is Instrument Serif for display, Instrument Sans for everything else, Martian Mono for code. Each section is named after a feature, has one sentence, and shows that feature as a mock interface. Section copy follows the pattern on Linear, Resend and Supabase: a feature name, then one sentence that starts with a verb.
+Type is Inter across the page. Product clips and screenshots are the only imagery; they keep their own product colors because they are evidence. The page keeps exact figures and source-discipline copy. `components/stage/UiClip.tsx` frames the real footage and honors reduced motion.
 
 ## Where things came from
 
-- Every fact on the page was read from the Nov 19, 2026 data pack (sha256 `3787644e…`): the salary query in `lib/site.ts` and its five rows, shot bins in `lib/shots.ts`, the eleven table row counts in `RecordsTable.tsx`, and the player card, lineup and clutch rows in `lib/exhibits.ts` (from `silver_player_season`, `silver_advanced`, `silver_hist_player_seasons`, `silver_hist_shots`, `silver_hist_lineups` and `silver_clutch`).
-- The salary demo reads `silver_contracts`. The earlier `silver_salaries` query named a `SALARY_2026_27` column that the pack does not have.
-- Answers in the harness are scripted, and the page says so under the window.
+The exact figures were read from the Nov 19, 2026 data pack (sha256 `3787644e…`). The trade arithmetic and feature copy live in `app/page.tsx`; warehouse row counts and coverage spans live in `lib/site.ts`. Every clip and poster under `public/clips/` is real product footage or a real product screenshot.
 
 ## What is still rough
 
-- The harness sidebar and side pane hide below 1024px, so phones see the chat only.
-- Menus that portal to `body` (workspace switcher, column config) render with the light tokens.
-- The column config popover in `RecordsTable` is Beautiful UI's, lightly renamed.
-- The vendored primitives keep Beautiful UI's sample content as prop defaults. The page always passes its own, so none of it renders.
-- The composer's attach and dictation buttons are canned, as in the upstream mockup.
+- Product footage is dense at mobile width; the layout crops rather than inventing a simplified mockup.
+- The mobile overflow menu is native `details`/`summary`; it does not yet close itself after same-page anchor selection.
 - No Safari, Firefox or screen-reader pass yet.
