@@ -12,7 +12,25 @@ export default function UiClip({ src, poster, label, className = "", cover = fal
     const video = videoRef.current;
     if (!video) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    void video.play().catch(() => {});
+    if (!("IntersectionObserver" in window)) {
+      void video.play().catch(() => {});
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          void video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      { rootMargin: "160px 0px", threshold: 0.12 },
+    );
+    observer.observe(video);
+    return () => {
+      observer.disconnect();
+      video.pause();
+    };
   }, [src]);
   poster = `${BASE}${poster}`;
   if (src) {
@@ -28,7 +46,7 @@ export default function UiClip({ src, poster, label, className = "", cover = fal
           muted
           loop
           playsInline
-          preload="auto"
+          preload={eager ? "auto" : "metadata"}
           aria-label={label ?? ""}
         />
       </div>
