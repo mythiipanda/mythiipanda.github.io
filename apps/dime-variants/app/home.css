@@ -11,6 +11,7 @@ body:has(.nx-landing) {
   --ink-3: rgb(0 0 0 / 0.56);
   --line: rgb(0 0 0 / 0.09);
   --accent: #617568;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   color: var(--ink);
   background: var(--paper);
   font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -34,8 +35,15 @@ body:has(.nx-landing) {
 
 .nx-landing a:focus-visible,
 .nx-landing summary:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--ink);
   outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.nx-landing .button:focus-visible,
+.nx-landing .nav-cta:focus-visible,
+.nx-landing .small-action:focus-visible,
+.nx-landing .notice-pill:focus-visible {
   border-radius: 999px;
 }
 
@@ -114,14 +122,41 @@ body:has(.nx-landing) {
   white-space: nowrap;
 }
 
+.notice a span {
+  display: inline-block;
+  transition: transform 180ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .notice a:hover span {
+    transform: translateX(2px);
+  }
+}
+
 .nav-shell {
   position: sticky;
   top: 0;
   z-index: 50;
   height: 64px;
   background: rgb(255 255 255 / 0.94);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid transparent;
   backdrop-filter: blur(12px);
+  transition: border-color 280ms var(--ease-out);
+}
+
+.nav-shell.is-scrolled {
+  border-bottom-color: var(--line);
+}
+
+.nav-shell.is-scrolled .nav-cta {
+  background: #000000;
+  color: #ffffff;
+}
+
+@media (hover: hover) {
+  .nav-shell.is-scrolled .nav-right > a.nav-cta:hover {
+    background: rgb(0 0 0 / 0.82);
+  }
 }
 
 .nav-bar {
@@ -156,6 +191,7 @@ body:has(.nx-landing) {
   border-radius: 999px;
   padding: 2px 12px;
   color: var(--ink);
+  transition: background-color 160ms var(--ease-out);
 }
 
 @media (hover: hover) {
@@ -188,6 +224,7 @@ body:has(.nx-landing) {
   padding: 4px 12px !important;
   background: rgb(0 0 0 / 0.05);
   font-weight: 500;
+  transition: background-color 240ms var(--ease-out), color 240ms var(--ease-out) !important;
 }
 
 .menu {
@@ -206,6 +243,13 @@ body:has(.nx-landing) {
   gap: 4px;
   border-radius: 999px;
   list-style: none;
+  transition: background-color 160ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .menu summary:hover {
+    background: rgb(0 0 0 / 0.045);
+  }
 }
 
 .menu summary::-webkit-details-marker {
@@ -229,6 +273,23 @@ body:has(.nx-landing) {
   background: #ffffff;
   padding: 6px;
   box-shadow: 0 12px 32px rgb(0 0 0 / 0.1);
+  transform-origin: top right;
+}
+
+.menu[open] .menu-panel {
+  animation: menu-in 160ms var(--ease-out);
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .menu-panel a {
@@ -257,7 +318,7 @@ body:has(.nx-landing) {
   font-size: clamp(40px, 5.56vw, 80px);
   font-weight: 500;
   line-height: 1;
-  letter-spacing: -0.052em;
+  letter-spacing: -0.045em;
   text-wrap: balance;
 }
 
@@ -290,11 +351,12 @@ body:has(.nx-landing) {
   font-weight: 500;
   line-height: 24px;
   white-space: nowrap;
-  transition: background-color 150ms ease, transform 120ms ease;
+  transition: background-color 180ms var(--ease-out), transform 140ms var(--ease-out);
 }
 
 .button:active {
-  transform: scale(0.98);
+  transform: scale(0.975);
+  transition-duration: 90ms;
 }
 
 .nx-landing .button-primary {
@@ -349,7 +411,7 @@ body:has(.nx-landing) {
   font-size: clamp(40px, 3.75vw, 54px);
   font-weight: 500;
   line-height: 1.04;
-  letter-spacing: -0.052em;
+  letter-spacing: -0.033em;
   text-wrap: balance;
 }
 
@@ -360,7 +422,7 @@ body:has(.nx-landing) {
 }
 
 .feature-media {
-  margin-top: 48px;
+  margin-top: 56px;
 }
 
 .three-col {
@@ -394,7 +456,7 @@ body:has(.nx-landing) {
 }
 
 .intro-grid {
-  margin-top: 40px;
+  margin-top: 48px;
 }
 
 .duo-media {
@@ -424,6 +486,18 @@ body:has(.nx-landing) {
   padding-inline: 15px;
   font-size: 14px;
   font-weight: 500;
+  transition: background-color 180ms var(--ease-out), transform 140ms var(--ease-out);
+}
+
+.nx-landing .small-action:active {
+  transform: scale(0.97);
+  transition-duration: 90ms;
+}
+
+@media (hover: hover) {
+  .nx-landing .small-action:hover {
+    background: rgb(0 0 0 / 0.82);
+  }
 }
 
 .chart-grid {
@@ -524,19 +598,19 @@ body:has(.nx-landing) {
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 24px;
   border-bottom: 1px solid var(--line);
-  padding-block: 13px;
+  padding-block: 14px;
 }
 
 .coverage dt {
   color: var(--ink);
-  font-size: 14.5px;
+  font-size: 14px;
   line-height: 22px;
 }
 
 .coverage dd {
   margin: 0;
   color: var(--ink-2);
-  font-size: 13.5px;
+  font-size: 14px;
   line-height: 22px;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -552,6 +626,7 @@ body:has(.nx-landing) {
   margin-inline: auto;
   font-size: clamp(40px, 5.56vw, 80px);
   line-height: 1;
+  letter-spacing: -0.045em;
 }
 
 .clone-chip {
@@ -570,6 +645,14 @@ body:has(.nx-landing) {
   font-size: 13px;
   line-height: 20px;
   white-space: nowrap;
+  transition: border-color 180ms var(--ease-out), color 180ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .clone-chip:hover {
+    border-color: rgb(0 0 0 / 0.2);
+    color: var(--ink);
+  }
 }
 
 .clone-chip span {
@@ -643,6 +726,15 @@ footer {
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .nx-landing *,
+  .nx-landing *::before,
+  .nx-landing *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 @media (max-width: 900px) {
   .nav-left,
   .nav-right > a:not(.nav-cta) {
@@ -710,7 +802,7 @@ footer {
     margin-bottom: 24px;
     font-size: clamp(38px, 10.4vw, 40px);
     line-height: 1;
-    letter-spacing: -0.045em;
+    letter-spacing: -0.038em;
   }
 
   .hero-copy > p {
@@ -749,7 +841,7 @@ footer {
     font-weight: 600;
     font-size: 26px;
     line-height: 32px;
-    letter-spacing: -0.045em;
+    letter-spacing: -0.028em;
   }
 
   .section-centered h2 {
@@ -793,6 +885,7 @@ footer {
   .final-cta h2 {
     font-weight: 600;
     font-size: 40px;
+    letter-spacing: -0.038em;
   }
 
   footer {
@@ -806,5 +899,78 @@ footer {
 
   .footer-links {
     max-width: 420px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.nx-landing) {
+    scroll-behavior: smooth;
+  }
+
+  .hero-copy > * {
+    animation: rise-in 720ms var(--ease-out) both;
+  }
+
+  .hero-copy > p {
+    animation-delay: 90ms;
+  }
+
+  .hero-copy .actions {
+    animation-delay: 180ms;
+  }
+
+  .hero-media {
+    animation: rise-in 820ms var(--ease-out) 260ms both;
+  }
+
+  .nx-armed [data-reveal] {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 640ms var(--ease-out), transform 640ms var(--ease-out);
+  }
+
+  .nx-armed [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  .nx-armed .three-col > [data-reveal]:nth-child(2),
+  .nx-armed .chart-grid > [data-reveal]:nth-child(2),
+  .nx-armed .stats > [data-reveal]:nth-child(2) {
+    transition-delay: 90ms;
+  }
+
+  .nx-armed .three-col > [data-reveal]:nth-child(3),
+  .nx-armed .chart-grid > [data-reveal]:nth-child(3),
+  .nx-armed .stats > [data-reveal]:nth-child(3) {
+    transition-delay: 180ms;
+  }
+
+  .nx-armed .stats > [data-reveal]:nth-child(4) {
+    transition-delay: 270ms;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (hover: hover) {
+  .brand,
+  .footer-brand {
+    transition: opacity 160ms var(--ease-out);
+  }
+
+  .brand:hover,
+  .footer-brand:hover {
+    opacity: 0.62;
   }
 }
