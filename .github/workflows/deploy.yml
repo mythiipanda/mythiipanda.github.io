@@ -24,8 +24,8 @@ jobs:
       - run: npm ci --prefix apps/dime-variants
       - run: npm run build --prefix apps/dime-variants
         env:
-          BASE_PATH: /dime-site
-      - run: cp -r apps/dime-variants/out dist/dime-site
+          BASE_PATH: /dime
+      - run: cp -r apps/dime-variants/out dist/dime
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
