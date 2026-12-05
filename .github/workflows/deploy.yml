@@ -26,6 +26,10 @@ jobs:
         env:
           BASE_PATH: /dime
       - run: cp -r apps/dime-variants/out dist/dime
+      - run: |
+          touch dist/.nojekyll
+          echo deploytest > dist/dime/deploytest.txt
+          ls dist dist/dime
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
