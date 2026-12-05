@@ -15,7 +15,7 @@ const newsreader = Newsreader({ subsets: ["latin"], style: ["normal", "italic"],
 const url = "https://mythiipanda.github.io/dime-site/";
 const title = "Dime: the open-source NBA analyst";
 const description =
-  "Ask the basketball question. Judge the evidence. Dime writes the SQL, runs it on a local warehouse with the in-progress 2026-27 season, and cites every figure.";
+  "Ask the basketball question. Dime shows the work. Dime writes the SQL and runs it against a local warehouse with the in-progress 2026-27 season. Every figure comes with its source rows.";
 
 export const metadata: Metadata = {
   title,
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-export const viewport: Viewport = { colorScheme: "light", width: "device-width", initialScale: 1, themeColor: "#fcfcfc" };
+export const viewport: Viewport = { colorScheme: "light", width: "device-width", initialScale: 1, themeColor: "#2458f5" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

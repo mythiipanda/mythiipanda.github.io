@@ -15,8 +15,10 @@ page succeeds when they clone the repo. Every design decision is subordinate
 to that judgment.
 
 The page must read the way the product feels: precise, calm, direct,
-evidence-led, restrained. Confidence comes from proof — exact figures, real
-footage, cited arithmetic — never from adjectives.
+evidence-led, restrained. It is also unmistakably Dime: cobalt is a
+first-class brand presence, not a small accent recovered at the bottom of the
+page. Confidence comes from proof — exact figures, real footage, cited
+arithmetic — never from adjectives.
 
 ## Non-negotiables
 
@@ -34,8 +36,8 @@ footage, cited arithmetic — never from adjectives.
    "$209,989,325 exceeds the first apron by $974,325", never "the trade
    fails the apron check". Numbers carry comma separators from four digits.
 4. **Sentence-case headings that state the claim.** Headings say what the
-   product does or what the evidence shows ("A trade verdict with the exact
-   arithmetic"), never genre names ("Features"), never all-caps eyebrows,
+   product does or what the evidence shows ("A trade verdict you can audit
+   to the dollar"), never genre names ("Features"), never all-caps eyebrows,
    never kickers. No section numbers.
 
 ## Typography
@@ -61,17 +63,29 @@ prose sits near 60–68 characters. Scale roles:
 
 ## Color and surface
 
-Monochrome plus one blue action accent, the product's `--accent`. Neutral
-layered backgrounds (`page`, `canvas`, `surface`, `inset`); ink tokens for
-text. The accent is reserved for actions, links, and focus — it is never a
-fill behind marketing copy, never a hero gradient, never decoration.
+Dime cobalt is `#2458F5`, with `#1642C8` for depth, `#2F63F7` for the light
+end of the tonal ramp, `#1748D8` for small cobalt numerals, and `#EEF3FF`
+for cobalt-tinted hover fills.
 
-Hard rejects, inherited from the product contract: decorative gradients,
-glows, noise textures, glass, ornamental shadows, colored hero washes, blob
-geometry, pill spam, card grids of icon-plus-heading-plus-text. Open layout
-stays flat; spacing and typography separate ideas before borders do. The one
-permitted shadow is a soft drop under media (real footage frames) and
-floating panels, because captured UI is a physical object on the canvas.
+It is first-class brand color: the hero and closing section use a deep cobalt
+field, section headings reserve cobalt for the operative claim, warehouse
+figures may set in cobalt ink, and actions/focus use the same hue. Neutral
+layered backgrounds (`page`, `canvas`, `surface`, `inset`) carry the evidence
+sections between those two brand moments; ink tokens carry body text.
+
+The hero and closing may use one narrow tonal cobalt ramp (`#2F63F7` through
+`#2458F5` to `#1642C8`). It should read as depth in one color, never as a
+multicolor marketing gradient. White type is permitted only in those two
+compact brand fields; the long-form evidence sections stay light so the
+product footage remains the loudest object on the canvas.
+
+Hard rejects, inherited from the product contract: decorative multicolor
+gradients, glows, noise textures, glass, ornamental shadows, blob geometry,
+pill spam, card grids of icon-plus-heading-plus-text, and cobalt fills behind
+every feature card. Open layout stays flat; spacing and typography separate
+ideas before borders do. The one permitted shadow is a soft drop under media
+(real footage frames) and floating panels, because captured UI is a physical
+object on the canvas.
 
 Light theme only. The reader scene is a desk in daylight; the product's own
 footage is light.
@@ -92,10 +106,14 @@ footage is light.
 ## Voice
 
 The product's own home screen copy — "Ask the basketball question. Judge the
-evidence." — is the canonical voice sample. Write like that: concrete nouns,
-active verbs, basketball-native, numerals with exact margins. The analyst
-reader should be able to check every sentence against the product in front of
-them.
+evidence." — remains the canonical product voice sample. The landing page may
+translate it into a warmer claim, as in "Ask the basketball question. Dime
+shows the work." Write like a precise colleague, not a campaign: concrete
+nouns, active verbs, basketball-native phrasing, numerals with exact margins.
+Every sentence either orients the reader, carries evidence, or tells them
+what to do next. Warmth comes from direct address and clean syntax, not from
+adjectives, hype, jokes, or extra copy. The analyst reader should be able to
+check every sentence against the product in front of them.
 
 ## Structure
 
@@ -103,8 +121,10 @@ One continuous canvas, top to bottom: hero claim, hero footage, then one
 section per capability, then the warehouse in numbers, then the close. Each
 capability section pairs one claim heading, one or two sentences of exact
 supporting copy, and one piece of real footage or one real screenshot.
-Alternate media sides for rhythm, but never at the cost of reading order.
-Repeated sections earn repetition only because they are true peers.
+Alternate media sides for rhythm on wide viewports, but never at the cost of
+reading order. Below the wide breakpoint each section reads claim first,
+evidence second. Repeated sections earn repetition only because they are true
+peers.
 
 The five capabilities, in order:
 

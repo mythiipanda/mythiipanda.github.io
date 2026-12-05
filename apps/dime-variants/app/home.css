@@ -1,5 +1,5 @@
 /* Home page — contract: apps/dime-variants/DESIGN.md.
-   Monochrome canvas, one blue action accent, Jakarta display + Plex body,
+   Cobalt-led brand canvas, Jakarta display + Plex body,
    evidence framed as physical captures on a flat page. */
 
 body:has(.hx-landing) {
@@ -10,13 +10,62 @@ body:has(.hx-landing) {
 .hx-landing {
   --head: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --ui: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
+  --cobalt: #2458f5;
+  --cobalt-deep: #1642c8;
+  --cobalt-bright: #2f63f7;
+  --cobalt-ink: #1748d8;
+  --cobalt-tint: #eef3ff;
+  --accent: var(--cobalt);
+  --accent-ink: var(--cobalt-deep);
+  --accent-tint: var(--cobalt-tint);
   font-family: var(--ui);
   font-size: 16px;
   letter-spacing: 0;
 }
 
 .hx-landing .site-head {
-  border-bottom: 1px solid var(--line-soft);
+  position: relative;
+  z-index: 5;
+  margin-bottom: -64px;
+  border-bottom: 0;
+}
+
+.hx-landing .site-head a,
+.hx-landing .site-head nav a {
+  color: #ffffff;
+}
+
+.hx-landing .site-head > div > a {
+  min-height: 44px;
+}
+
+.hx-landing .site-head svg,
+.hx-landing .site-head svg * {
+  fill: #ffffff;
+}
+
+@media (hover: hover) {
+  .hx-landing .site-head nav a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+}
+
+.hx-landing .hero {
+  position: relative;
+  isolation: isolate;
+}
+
+.hx-landing .hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: clamp(148px, 13vw, 188px);
+  left: calc(50% - 50vw);
+  width: 100vw;
+  background: linear-gradient(168deg, var(--cobalt-bright) 0%, var(--cobalt) 48%, var(--cobalt-deep) 100%);
 }
 
 .hx-landing .display {
@@ -29,6 +78,10 @@ body:has(.hx-landing) {
   color: var(--ink);
 }
 
+.hx-landing .hero .display {
+  color: #ffffff;
+}
+
 .hx-landing .title {
   font-family: var(--head);
   font-weight: 600;
@@ -39,12 +92,20 @@ body:has(.hx-landing) {
   color: var(--ink);
 }
 
+.hx-landing .title .accent {
+  color: var(--cobalt);
+}
+
 .hx-landing .lede {
   font-family: var(--ui);
   font-size: 18px;
   line-height: 1.6;
   color: var(--ink-2);
-  max-width: 58ch;
+  max-width: 60ch;
+}
+
+.hx-landing .hero .lede {
+  color: #ffffff;
 }
 
 .hx-landing .body-copy {
@@ -52,7 +113,7 @@ body:has(.hx-landing) {
   font-size: 16.5px;
   line-height: 1.62;
   color: var(--ink-2);
-  max-width: 54ch;
+  max-width: 60ch;
   text-wrap: pretty;
 }
 
@@ -81,7 +142,7 @@ body:has(.hx-landing) {
   font-size: 15px;
   font-weight: 500;
   line-height: 1;
-  transition: background-color 150ms, border-color 150ms, transform 120ms var(--ease-out-strong);
+  transition: background-color 150ms, border-color 150ms, color 150ms, transform 120ms var(--ease-out-strong);
 }
 
 .hx-landing .btn:active {
@@ -89,13 +150,25 @@ body:has(.hx-landing) {
 }
 
 .hx-landing .btn-primary {
-  background: var(--ink);
-  color: var(--page);
+  background: var(--cobalt);
+  color: #ffffff;
+}
+
+.hx-landing .hero .btn-primary,
+.hx-landing .cta .btn-primary {
+  background: #ffffff;
+  color: var(--cobalt-deep);
+  box-shadow: 0 10px 30px rgb(5 22 86 / 0.22);
 }
 
 @media (hover: hover) {
   .hx-landing .btn-primary:hover {
-    background: var(--accent-ink);
+    background: var(--cobalt-deep);
+  }
+
+  .hx-landing .hero .btn-primary:hover,
+  .hx-landing .cta .btn-primary:hover {
+    background: var(--cobalt-tint);
   }
 }
 
@@ -110,10 +183,40 @@ body:has(.hx-landing) {
   background: transparent;
 }
 
+.hx-landing .hero .btn-ghost,
+.hx-landing .cta .btn-ghost {
+  border-color: rgb(255 255 255 / 0.42);
+  color: #ffffff;
+}
+
 @media (hover: hover) {
   .hx-landing .btn-ghost:hover {
     background: var(--hover);
   }
+
+  .hx-landing .hero .btn-ghost:hover,
+  .hx-landing .cta .btn-ghost:hover {
+    border-color: rgb(255 255 255 / 0.62);
+    background: rgb(255 255 255 / 0.1);
+  }
+}
+
+.hx-landing .hero a:focus-visible,
+.hx-landing .cta a:focus-visible,
+.hx-landing .site-head a:focus-visible {
+  outline-color: #ffffff;
+}
+
+.hx-landing .hero-still {
+  position: relative;
+  z-index: 2;
+}
+
+.hx-landing .hero-still > div {
+  box-shadow:
+    0 0 0 1px rgb(8 24 90 / 0.14),
+    0 30px 80px -24px rgb(8 24 90 / 0.42),
+    0 10px 30px -12px rgb(8 24 90 / 0.24);
 }
 
 .hx-landing .feat .gfx-grid {
@@ -142,7 +245,7 @@ body:has(.hx-landing) {
   margin: 6px 0 0;
   display: flex;
   flex-direction: column;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid color-mix(in srgb, var(--cobalt) 22%, var(--line));
 }
 
 .hx-landing .counts-row {
@@ -164,20 +267,30 @@ body:has(.hx-landing) {
   font-size: 16px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  color: var(--ink);
+  color: var(--cobalt-ink);
 }
 
 .hx-landing .cta {
-  border-top: 1px solid var(--line-soft);
-  background: var(--canvas);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-top: 0;
+  background: linear-gradient(160deg, var(--cobalt-deep) 0%, var(--cobalt) 58%, var(--cobalt-bright) 100%);
 }
 
 .hx-landing .cta .display {
+  color: #ffffff;
   font-size: clamp(32px, 4.6vw, 56px);
 }
 
 .hx-landing > footer {
   border-top: 1px solid var(--line-soft);
+}
+
+.hx-landing > footer nav a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
 }
 
 .hx-landing .enter {
