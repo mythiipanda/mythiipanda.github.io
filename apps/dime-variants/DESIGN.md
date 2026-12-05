@@ -1,10 +1,9 @@
 # Dime landing page design contract
 
-This file is the design authority for the marketing surface in this directory
-(the landing page and its variants). It derives from the product contract in
-`dime/DESIGN.md` (itself derived from vercel.com/design.md) and applies it to a
-Persuade-mode surface. Where this file and the product contract disagree, the
-product contract wins; nothing here licenses a second visual language.
+This file is the design authority for the marketing surface in this directory.
+The current page is a monochrome, Notion-derived persuasion surface. It uses
+the structure measured in `/NOTION-REA.md`, adapted to Dime's evidence rather
+than copied as a theme.
 
 ## Audience and job
 
@@ -15,10 +14,8 @@ page succeeds when they clone the repo. Every design decision is subordinate
 to that judgment.
 
 The page must read the way the product feels: precise, calm, direct,
-evidence-led, restrained. It is also unmistakably Dime: cobalt is a
-first-class brand presence, not a small accent recovered at the bottom of the
-page. Confidence comes from proof — exact figures, real footage, cited
-arithmetic — never from adjectives.
+evidence-led, restrained. Confidence comes from proof — exact figures, real
+footage, cited arithmetic — never from adjectives or decorative brand color.
 
 ## Non-negotiables
 
@@ -36,142 +33,119 @@ arithmetic — never from adjectives.
    "$209,989,325 exceeds the first apron by $974,325", never "the trade
    fails the apron check". Numbers carry comma separators from four digits.
 4. **Sentence-case headings that state the claim.** Headings say what the
-   product does or what the evidence shows ("A trade verdict you can audit
-   to the dollar"), never genre names ("Features"), never all-caps eyebrows,
-   never kickers. No section numbers.
+   product does or what the evidence shows, never genre names, all-caps
+   eyebrows, kickers, or section numbers.
 
 ## Typography
 
-The page uses the product's two families, loaded as variable fonts:
+The marketing page uses Inter for every role. This is the implementable
+fallback in Notion's own stack; Notion's proprietary Die Grotesk is not
+licensed or available here. Hierarchy comes from size, weight, spacing and
+position, not a second display family.
 
-| Family | Role |
-|---|---|
-| Plus Jakarta Sans | Headings, display |
-| IBM Plex Sans | Body, UI, tables, numerals |
-
-No serif display face, no monospace anywhere on the page — SQL, figures and
-identifiers set in IBM Plex Sans with `tabular-nums`. Weight contrast carries
-hierarchy: 700/600 headings, 400 body. Headings stay upright. Measure for
-prose sits near 60–68 characters. Scale roles:
+Measured roles:
 
 | Role | Spec |
 |---|---|
-| Display (hero, closing) | clamp(40px, 6vw, 72px) / 1.05, tracking -0.02em, 700 |
-| Section title | clamp(26px, 3vw, 36px) / 1.15, tracking -0.015em, 600 |
-| Body | 16–17px / 1.55, 400 |
-| Caption, metadata | 13–14px / 1.45, 400 |
+| Desktop hero and closing | 80px/80px, weight 500, tight negative tracking |
+| Mobile hero and closing | 40px/40px, weight 600 |
+| Desktop section title | 54px/56px, weight 500 |
+| Mobile section title | 26px/32px, weight 600 |
+| Feature heading | 16px/24px, weight 600 |
+| Body | 16px/26px, 400 |
+| Hero standfirst | 18px/28px, 400 |
+| Nav | 14px/20px, about 420 |
 
 ## Color and surface
 
-Dime cobalt is `#2458F5`, with `#1642C8` for depth, `#2F63F7` for the light
-end of the tonal ramp, `#1748D8` for small cobalt numerals, and `#EEF3FF`
-for cobalt-tinted hover fills.
+The page chrome is monochrome: white canvas, black ink, warm light-gray
+fills, black hairlines. Cobalt stripes, cobalt section fills, gradients and
+decorative color blocks are rejected.
 
-It is first-class brand color: the page alternates full-bleed light and
-cobalt bands top to bottom, hero cobalt, closing cobalt, evidence sections
-swapping light and cobalt strictly in turn. On cobalt bands headings set in
-white with the operative claim in a light cobalt tint, body copy in white at
-85%. Warehouse figures set in cobalt ink on the light band. Actions and
-focus use the same hue.
+One quiet accent, a desaturated sage `#617568`, is reserved for focus,
+selection and the small open-source status marker. It is never a section fill
+or headline highlight. Color inside real product footage is part of the
+evidence and is exempt.
 
-The hero and closing may use one narrow tonal cobalt ramp (`#2F63F7` through
-`#2458F5` to `#1642C8`). It should read as depth in one color, never as a
-multicolor marketing gradient. Bands are contiguous full-bleed stripes with one shared padding rhythm;
-spacing tokens, not hairlines, separate the stripes. Product footage remains
-the loudest object on every band.
+Surfaces:
 
-Hard rejects, inherited from the product contract: decorative multicolor
-gradients, glows, noise textures, glass, ornamental shadows, blob geometry,
-pill spam, card grids of icon-plus-heading-plus-text, and cobalt fills behind
-every feature card. Open layout stays flat; spacing and typography separate
-ideas before borders do. The one permitted shadow is a soft drop under media
-(real footage frames) and floating panels, because captured UI is a physical
-object on the canvas.
+- Canvas: `#ffffff`
+- Quiet fill: `rgb(246, 245, 244)`
+- Ink: `rgba(0, 0, 0, 0.95)`
+- Secondary ink: `rgba(0, 0, 0, 0.64)`
+- Hairlines: black at about 9%
 
-Light theme only. The reader scene is a desk in daylight; the product's own
-footage is light.
+## Layout system
+
+The desktop measure is 1252px. At 1440px this leaves 94px side margins. The
+mobile measure is the viewport minus 32px. Major sections are separated by
+about 160px of white space on desktop and 112px on mobile. There are no
+banded backgrounds; whitespace does the separation.
+
+The navigation follows the measured Notion grammar: a 44px announcement
+strip, then a 64px sticky nav. Desktop places section links left, the mark in
+the center, project links and a compact pill CTA right. Mobile places the
+mark left, keeps the compact CTA visible and puts overflow links behind a
+hamburger.
+
+Hero type is centered. The hero media begins inside the first viewport and
+uses the full content measure. Proof sections vary their order: centered
+heading-media-columns, then left heading-columns-media, then a heading row
+with a compact right action and a three-card media row.
 
 ## Media rules
 
-- Every clip is cut from the uncut product demo recording. Every poster frame
-  is a real frame of the same clip or a real product screenshot. Clips are
-  h264, muted, looping, `faststart`, dimensioned for autoplay, with a
-  descriptive `aria-label` that says exactly what the footage shows.
-- Media is framed as evidence: a hairline ring, one soft shadow, square-ish
+- Every clip is cut from real product footage. Every poster frame is a real
+  frame of the same clip or a real product screenshot. Clips are muted,
+  looping, dimensioned for autoplay, with a descriptive `aria-label` that
+  says exactly what the footage shows.
+- Media is framed as evidence: a hairline ring, one very soft shadow and
   concentric corners. No browser-chrome costumes drawn in CSS, no device
   mockups, no tilted or perspective transforms.
-- A clip's caption, when present, states what the viewer is looking at in one
-  sentence, including the exact figures visible.
 - Reduced motion: clips do not autoplay; poster frames carry the evidence.
 
 ## Voice
 
-The product's own home screen copy — "Ask the basketball question. Judge the
-evidence." — remains the canonical product voice sample. The landing page may
-translate it into a warmer claim, as in "Ask the basketball question. Dime
-shows the work." Write like a precise colleague, not a campaign: concrete
+"Ask the basketball question. Dime shows the work." remains the canonical
+landing-page claim. Write like a precise colleague, not a campaign: concrete
 nouns, active verbs, basketball-native phrasing, numerals with exact margins.
 Every sentence either orients the reader, carries evidence, or tells them
 what to do next. Warmth comes from direct address and clean syntax, not from
-adjectives, hype, jokes, or extra copy. The analyst reader should be able to
-check every sentence against the product in front of them.
+adjectives, hype, jokes, or extra copy.
 
 ## Structure
 
-One continuous canvas, top to bottom: hero claim, hero footage, then one
-section per capability, then the warehouse in numbers, then the close. Each
-capability section pairs one claim heading, one or two sentences of exact
-supporting copy, and one piece of real footage or one real screenshot.
-Alternate media sides for rhythm on wide viewports, but never at the cost of
-reading order. Below the wide breakpoint each section reads claim first,
-evidence second. Repeated sections earn repetition only because they are true
-peers.
-
-The five capabilities, in order:
+One continuous white canvas, top to bottom: hero claim, hero footage, proof
+sections, final clone CTA, quiet footer. The proof sections are limited to
+capabilities with real evidence:
 
 1. Trade legality verdicts with exact CBA arithmetic.
-2. Compiled analytical notebooks the user can open, edit, and rerun.
-3. Generative analytics graphics minted inline from warehouse evidence.
-4. The warehouse: the 2026-27 in-progress season plus historical depth,
-   exact figures with provenance.
-5. Multiturn carryover: pronouns and follow-ups resolve against evidence
-   rows.
+2. Compiled analytical notebooks and multiturn carryover.
+3. Analytics graphics drawn from the same cited rows.
+4. The warehouse: exact row counts and coverage spans.
+
+The close carries the clone command as content. The footer carries only real
+project and page links; it does not invent a sitemap.
 
 ## Accessibility and states
 
-Body text 4.5:1 minimum, large text 3:1. Visible focus ring in the accent.
-Keyboard navigable, skip link first. Touch targets 44px. Videos carry
+Body text 4.5:1 minimum, large text 3:1. Visible focus ring in the quiet
+accent. Keyboard navigable, skip link first. Touch targets 44px. Videos carry
 `aria-label` descriptions; images carry alt text that names the content.
-`prefers-reduced-motion` stills all autoplay.
+`prefers-reduced-motion` stills all autoplay. The mobile menu uses native
+`details`/`summary` behavior rather than a second custom overlay runtime.
 
-## Structural decisions (2026 deep rebuild)
+## Structural decisions
 
-Decisions made after studying linear.app, stripe.com, notion.com, cursor.com,
-and devin.ai in depth (notes in the session's landing-study-notes.md):
-
-1. **The page is structured as an audit.** The one thing Dime does that
-   nothing else does is produce a number you can check: the SQL, the source
-   rows, the exact arithmetic. So the page itself sequences claim, exhibit,
-   figures, mirroring the product's own answer shape. A skeptical analyst
-   should be able to treat the marketing page the way they treat the product.
-2. **Evidence carries no figure labels.** The "Fig. N" device was tried and
-   rejected: it read as decoration rather than evidence. The footage speaks
-   for itself; the audit structure is carried by the sequencing of claim and
-   exhibit, not by numbering. No section numbers, no figure numbers.
-3. **The warehouse numbers are a Stripe-style big-number band**, not a side
-   table: large cobalt tabular numerals on the neutral canvas, each with a
-   hairline cobalt top rule. Numbers are the persuasion device for this
-   audience; they get display scale.
-4. **Coverage is a table of exact season spans** beside the warehouse
-   footage. Skeptical analysts check coverage before anything else.
-5. **The close carries the clone command as content** (Vercel's
-   terminal-as-copy confidence), set in IBM Plex Sans per the no-monospace
-   rule, in a quiet dark chip on the cobalt field.
-6. **Evidence sections use a wider measure** (1344px) than the hero and
-   close (1200px). Product footage must read at Linear scale: the media is
-   the argument, and small media reads as a lack of confidence.
-7. Word budget per section: one sentence-case claim heading, at most two
-   sentences of copy. No third sentence unless it carries a figure.
-8. Multiturn carryover is the fourth exhibit, completing the five
-   capabilities the contract lists; copy uses a quoted example follow-up
-   rather than an abstract description.
+1. **Notion supplies the system, not the content.** The 1252px measure, 64px
+   sticky nav, centered 80px hero, pill buttons, 160px section rhythm,
+   three-column proof text and quiet footer are measured from notion.com.
+   Sections exist only where Dime has evidence.
+2. **The page chrome is monochrome.** Cobalt bands were explicitly rejected.
+   The product footage is allowed to carry the product's own color because it
+   is evidence, not decoration.
+3. **Real media remains the loudest object.** The page does not substitute
+   illustrations, stock imagery or invented diagrams for the product.
+4. **Copy is shorter than the prior page.** Buttons use concise labels;
+   longer destination clarity lives in accessible names and the surrounding
+   GitHub context.
