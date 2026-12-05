@@ -1,0 +1,124 @@
+# Dime landing page design contract
+
+This file is the design authority for the marketing surface in this directory
+(the landing page and its variants). It derives from the product contract in
+`dime/DESIGN.md` (itself derived from vercel.com/design.md) and applies it to a
+Persuade-mode surface. Where this file and the product contract disagree, the
+product contract wins; nothing here licenses a second visual language.
+
+## Audience and job
+
+The reader is an NBA analyst, front-office staffer, or analytically literate
+fan who has been burned by confident, uncited AI answers. They arrive asking
+one question: can I trust this tool's numbers enough to build work on it. The
+page succeeds when they clone the repo. Every design decision is subordinate
+to that judgment.
+
+The page must read the way the product feels: precise, calm, direct,
+evidence-led, restrained. Confidence comes from proof — exact figures, real
+footage, cited arithmetic — never from adjectives.
+
+## Non-negotiables
+
+1. **Truthful content before everything.** Every feature claim is verbatim
+   true of the shipped product. Every figure is exact. Every visual asset is
+   real product footage or a real product screenshot. No stock imagery, no
+   mockups, no synthetic UI, no invented capabilities, no fake precision.
+2. **No hype.** Banned words include: revolutionary, powerful, seamless,
+   robust, blazing, supercharge, unleash, unlock, game-changing,
+   cutting-edge, next-generation, world-class, best-in-class, simply, just —
+   plus exclamation marks, rhetorical questions, "It's not X, it's Y"
+   reframes, and em dashes in copy. If a sentence needs an adjective to be
+   convincing, delete the sentence and show the evidence instead.
+3. **Exact figures as proof.** A verdict is stated with its arithmetic:
+   "$209,989,325 exceeds the first apron by $974,325", never "the trade
+   fails the apron check". Numbers carry comma separators from four digits.
+4. **Sentence-case headings that state the claim.** Headings say what the
+   product does or what the evidence shows ("A trade verdict with the exact
+   arithmetic"), never genre names ("Features"), never all-caps eyebrows,
+   never kickers. No section numbers.
+
+## Typography
+
+The page uses the product's two families, loaded as variable fonts:
+
+| Family | Role |
+|---|---|
+| Plus Jakarta Sans | Headings, display |
+| IBM Plex Sans | Body, UI, tables, numerals |
+
+No serif display face, no monospace anywhere on the page — SQL, figures and
+identifiers set in IBM Plex Sans with `tabular-nums`. Weight contrast carries
+hierarchy: 700/600 headings, 400 body. Headings stay upright. Measure for
+prose sits near 60–68 characters. Scale roles:
+
+| Role | Spec |
+|---|---|
+| Display (hero, closing) | clamp(40px, 6vw, 72px) / 1.05, tracking -0.02em, 700 |
+| Section title | clamp(26px, 3vw, 36px) / 1.15, tracking -0.015em, 600 |
+| Body | 16–17px / 1.55, 400 |
+| Caption, metadata | 13–14px / 1.45, 400 |
+
+## Color and surface
+
+Monochrome plus one blue action accent, the product's `--accent`. Neutral
+layered backgrounds (`page`, `canvas`, `surface`, `inset`); ink tokens for
+text. The accent is reserved for actions, links, and focus — it is never a
+fill behind marketing copy, never a hero gradient, never decoration.
+
+Hard rejects, inherited from the product contract: decorative gradients,
+glows, noise textures, glass, ornamental shadows, colored hero washes, blob
+geometry, pill spam, card grids of icon-plus-heading-plus-text. Open layout
+stays flat; spacing and typography separate ideas before borders do. The one
+permitted shadow is a soft drop under media (real footage frames) and
+floating panels, because captured UI is a physical object on the canvas.
+
+Light theme only. The reader scene is a desk in daylight; the product's own
+footage is light.
+
+## Media rules
+
+- Every clip is cut from the uncut product demo recording. Every poster frame
+  is a real frame of the same clip or a real product screenshot. Clips are
+  h264, muted, looping, `faststart`, dimensioned for autoplay, with a
+  descriptive `aria-label` that says exactly what the footage shows.
+- Media is framed as evidence: a hairline ring, one soft shadow, square-ish
+  concentric corners. No browser-chrome costumes drawn in CSS, no device
+  mockups, no tilted or perspective transforms.
+- A clip's caption, when present, states what the viewer is looking at in one
+  sentence, including the exact figures visible.
+- Reduced motion: clips do not autoplay; poster frames carry the evidence.
+
+## Voice
+
+The product's own home screen copy — "Ask the basketball question. Judge the
+evidence." — is the canonical voice sample. Write like that: concrete nouns,
+active verbs, basketball-native, numerals with exact margins. The analyst
+reader should be able to check every sentence against the product in front of
+them.
+
+## Structure
+
+One continuous canvas, top to bottom: hero claim, hero footage, then one
+section per capability, then the warehouse in numbers, then the close. Each
+capability section pairs one claim heading, one or two sentences of exact
+supporting copy, and one piece of real footage or one real screenshot.
+Alternate media sides for rhythm, but never at the cost of reading order.
+Repeated sections earn repetition only because they are true peers.
+
+The five capabilities, in order:
+
+1. Trade legality verdicts with exact CBA arithmetic.
+2. Compiled analytical notebooks the user can open, edit, and rerun.
+3. Generative analytics graphics minted inline from warehouse evidence.
+4. The warehouse: the 2026-27 in-progress season plus historical depth,
+   exact figures with provenance.
+5. Multiturn carryover: pronouns and follow-ups resolve against evidence
+   rows.
+
+## Accessibility and states
+
+Body text 4.5:1 minimum, large text 3:1. Visible focus ring in the accent.
+Keyboard navigable, skip link first. Touch targets 44px. Videos carry
+`aria-label` descriptions; images carry alt text that names the content.
+`prefers-reduced-motion` stills all autoplay.
