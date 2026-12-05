@@ -43,7 +43,7 @@ export default function Home() {
                 </div>
               </div>
             </div>
-            <figure className="enter hero-still mt-14 md:mt-[72px]" style={{ "--i": 2 } as React.CSSProperties}>
+            <figure className="enter hero-still mt-20 md:mt-[128px]" style={{ "--i": 2 } as React.CSSProperties}>
               <UiClip eager className="max-md:h-auto" src="/clips/hero.mp4" poster="/clips/hero-still.webp" w={1600} h={1024} label="Real product footage: the trade legality answer streaming in, with the illegal verdict panel showing the first-apron hard cap" />
             </figure>
           </div>
