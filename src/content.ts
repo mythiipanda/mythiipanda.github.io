@@ -67,7 +67,7 @@ export const projects: Project[] = [
   },
   {
     name: 'Dime',
-    url: 'https://mythiipanda.github.io/dime-site/',
+    url: 'https://mythiipanda.github.io/dime/',
     dates: '2026',
     blurb: 'Built an AI agent for NBA analytics.',
     thumb: '/thumbs/dime.png',
