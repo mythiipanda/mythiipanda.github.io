@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { EB_Garamond, Instrument_Sans, Instrument_Serif, Inter, Martian_Mono, Newsreader, Space_Grotesk } from "next/font/google";
+import { EB_Garamond, IBM_Plex_Sans, Instrument_Sans, Instrument_Serif, Inter, Martian_Mono, Newsreader, Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap" });
+const plex = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-plex", display: "swap" });
 const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-serif-face", display: "swap" });
 const sans = Instrument_Sans({ subsets: ["latin"], variable: "--font-body", axes: ["wdth"], display: "swap" });
 const mono = Martian_Mono({ subsets: ["latin"], variable: "--font-code", axes: ["wdth"], display: "swap" });
@@ -13,7 +15,7 @@ const newsreader = Newsreader({ subsets: ["latin"], style: ["normal", "italic"],
 const url = "https://mythiipanda.github.io/dime-site/";
 const title = "Dime: the open-source NBA analyst";
 const description =
-  "A front-office workspace on your machine. Ask in plain English; Dime writes the SQL, runs it on 17 seasons of data, and keeps the work.";
+  "Ask the basketball question. Judge the evidence. Dime writes the SQL, runs it on a local warehouse with the in-progress 2026-27 season, and cites every figure.";
 
 export const metadata: Metadata = {
   title,
@@ -29,7 +31,7 @@ export const viewport: Viewport = { colorScheme: "light", width: "device-width",
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable} ${mono.variable} ${inter.variable} ${grotesk.variable} ${garamond.variable} ${newsreader.variable}`}>
+    <html lang="en" className={`${jakarta.variable} ${plex.variable} ${serif.variable} ${sans.variable} ${mono.variable} ${inter.variable} ${grotesk.variable} ${garamond.variable} ${newsreader.variable}`}>
       <body>{children}</body>
     </html>
   );
