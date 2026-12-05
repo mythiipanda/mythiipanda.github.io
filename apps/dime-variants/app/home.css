@@ -832,9 +832,15 @@ footer {
   }
 
   .hero-media video,
-  .feature-media video {
+  .feature-media video,
+  .duo-media video,
+  .warehouse-media video {
     object-fit: cover;
-    object-position: 28% top;
+    object-position: 56% top;
+  }
+
+  .duo-media figure:first-child video {
+    object-position: 48% top;
   }
 
   .section,
