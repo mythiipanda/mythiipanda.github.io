@@ -210,6 +210,7 @@ body:has(.nx-landing) {
   justify-content: center;
   gap: 7px;
   color: #000000;
+  font-family: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   font-size: 20px;
   font-weight: 650;
   letter-spacing: -0.03em;
@@ -346,6 +347,7 @@ body:has(.nx-landing) {
 .hero h1 {
   max-width: 1204px;
   margin: 0 0 32px;
+  font-family: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   font-size: clamp(40px, 5.56vw, 80px);
   font-weight: 500;
   line-height: 1;
@@ -443,6 +445,7 @@ body:has(.nx-landing) {
 .section h2,
 .final-cta h2 {
   margin: 0;
+  font-family: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   font-size: clamp(40px, 3.75vw, 54px);
   font-weight: 500;
   line-height: 1.04;
@@ -595,10 +598,11 @@ body:has(.nx-landing) {
 
 .stats dd {
   margin: 0;
-  font-size: clamp(28px, 2.8vw, 40px);
-  font-weight: 600;
+  font-family: var(--font-jbmono), ui-monospace, monospace;
+  font-size: clamp(24px, 2.4vw, 34px);
+  font-weight: 500;
   line-height: 1;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
 }
 
@@ -650,7 +654,8 @@ body:has(.nx-landing) {
 .coverage dd {
   margin: 0;
   color: var(--ink-2);
-  font-size: 14px;
+  font-family: var(--font-jbmono), ui-monospace, monospace;
+  font-size: 12.5px;
   line-height: 22px;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -681,7 +686,7 @@ body:has(.nx-landing) {
   background: var(--soft);
   padding: 9px 13px;
   color: var(--ink-2);
-  font-family: var(--font-code), ui-monospace, monospace;
+  font-family: var(--font-jbmono), ui-monospace, monospace;
   font-size: 13px;
   line-height: 20px;
   white-space: nowrap;
@@ -728,6 +733,7 @@ footer {
   align-items: center;
   gap: 6px;
   color: #000000;
+  font-family: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   font-size: 19px;
   font-weight: 650;
   letter-spacing: -0.03em;

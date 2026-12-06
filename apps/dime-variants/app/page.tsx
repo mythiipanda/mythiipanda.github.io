@@ -21,7 +21,7 @@ export default function Home() {
       <div className="notice">
         <div className="notice-inner">
           <span className="notice-pill"><span aria-hidden="true" className="notice-dot" />Open source</span>
-          <span className="notice-copy">MIT-licensed NBA analysis that runs locally</span>
+          <span className="notice-copy">MIT-licensed. Runs on your machine.</span>
           <a href={README}>Read the quickstart <span aria-hidden="true">→</span></a>
         </div>
       </div>
@@ -78,7 +78,7 @@ export default function Home() {
               </div>
               <div data-reveal>
                 <h3>SQL stays attached</h3>
-                <p>The answer keeps the query it ran next to the result, so the logic can be read instead of inferred.</p>
+                <p>The query it ran sits next to the result.</p>
               </div>
               <div data-reveal>
                 <h3>Rows stay attached</h3>
@@ -94,11 +94,11 @@ export default function Home() {
             <div className="three-col intro-grid">
               <div data-reveal>
                 <h3>Rerun the SQL</h3>
-                <p>Open the notebook, change a cell and rerun it. In the recorded example the table re-renders in 7 milliseconds.</p>
+                <p>Change a cell, rerun it. The table re-renders in 7 milliseconds.</p>
               </div>
               <div data-reveal>
                 <h3>Follow up in context</h3>
-                <p>Ask “and on the road?” after a scoring split. The pronoun resolves against evidence already on screen.</p>
+                <p>Ask “and on the road?” after a scoring split. It answers from the rows on screen.</p>
               </div>
               <div data-reveal>
                 <h3>Hand off the notebook</h3>
