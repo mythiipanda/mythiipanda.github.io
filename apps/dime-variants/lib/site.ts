@@ -27,15 +27,15 @@ group by season
 order by season`;
 
 export const COUNTS = [
-  { n: "3,729,459", label: "charted shots" },
+  { n: "3,783,772", label: "charted shots" },
   { n: "4,482,180", label: "possessions" },
-  { n: "3,236,915", label: "play-by-play" },
+  { n: "3,875,333", label: "play-by-play" },
   { n: "753,242", label: "lineup rows" },
 ];
 
 export const COVERAGE = [
   { name: "Shots, possessions, lineups, standings", from: 2010, to: 2026, label: "2009-10 to 2025-26" },
-  { name: "Play-by-play", from: 2021, to: 2025, label: "2020-21 to 2024-25" },
+  { name: "Play-by-play", from: 2021, to: 2026, label: "2020-21 to 2025-26" },
   { name: "Draft history", from: 1997, to: 2024, label: "1996-97 to 2023-24" },
   { name: "RAPTOR", from: 1977, to: 2022, label: "1976-77 to 2021-22" },
 ];
