@@ -545,23 +545,35 @@ body:has(.nx-landing) {
 
 .chart-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 40px 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 56px 24px;
 }
 
 .chart-grid figure {
   margin: 0;
 }
 
+.chart-grid figure:first-child {
+  grid-column: 1 / -1;
+}
+
 .chart-media {
-  border-radius: 8px;
+  border-radius: 14px;
 }
 
 .chart-grid figcaption {
   display: flex;
   flex-direction: column;
   gap: 5px;
+  max-width: 560px;
   padding-top: 18px;
+}
+
+.chart-grid figure:first-child figcaption {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 4px 14px;
+  max-width: none;
 }
 
 .chart-grid strong {
