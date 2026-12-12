@@ -1,0 +1,54 @@
+---
+import { Image } from "astro:assets";
+import { projects as all } from "../content";
+import { url } from "../lib/url";
+import dime from "../assets/thumbs/dime.png";
+import valops from "../assets/thumbs/valops.png";
+import tdilearned from "../assets/thumbs/tdilearned.png";
+import snaeks from "../assets/thumbs/snaeks.png";
+
+const shots: Record<string, ImageMetadata> = {
+  valops, Dime: dime, TDILEARNED: tdilearned, "Snaek’s Value List": snaeks,
+};
+const order = ["valops", "Dime", "TDILEARNED", "Snaek’s Value List"];
+const projects = order
+  .map((n) => all.find((p) => p.name === n))
+  .filter((p): p is (typeof all)[number] => Boolean(p));
+const hrefFor = (name: string, fallback?: string) =>
+  name === "valops" ? url("/work/valops/") : fallback;
+const labelFor = (name: string) => (name === "valops" ? "case study" : "live site");
+---
+<section class="block in" id="work" style="--i:2" aria-labelledby="h-work">
+  <h2 class="label" id="h-work">Work <span class="count">{projects.length}</span></h2>
+  <div class="works">
+    {projects.map((p, i) => (
+      <figure class="work">
+        <a
+          class="shot-link"
+          href={hrefFor(p.name, p.url)}
+          target={p.name === "valops" ? undefined : "_blank"}
+          rel={p.name === "valops" ? undefined : "noreferrer"}
+          aria-label={p.name + " — " + labelFor(p.name)}
+        >
+          <Image
+            class="shot"
+            src={shots[p.name]}
+            alt={p.name + " — product screenshot"}
+            widths={[480, 768, 1024, 1440]}
+            sizes="(max-width: 1024px) calc(100vw - 48px), 976px"
+            width={976}
+            loading={i === 0 ? "eager" : "lazy"}
+            decoding="async"
+          />
+        </a>
+        <figcaption class="cap">
+          <span class="t">
+            <a class="u name" href={hrefFor(p.name, p.url)} target={p.name === "valops" ? undefined : "_blank"} rel={p.name === "valops" ? undefined : "noreferrer"}>{p.name}</a>
+            <span class="what">{p.blurb}</span>
+          </span>
+          <span class="meta">{p.dates} · {labelFor(p.name)} <span class="arrow" aria-hidden="true">↗</span></span>
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+</section>

@@ -1,0 +1,91 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Victini from "../../components/Victini.astro";
+import { Image } from "astro:assets";
+import { url } from "../../lib/url";
+import shot from "../../assets/thumbs/valops.png";
+---
+<Layout
+  title="valops — Tony Lin"
+  description="Case study: modeling Valorant Champions Shanghai — title odds, matchups and player stats for all 16 teams."
+>
+  <header class="cs-hero in" style="--i:0">
+    <span class="crumb"><a class="u" href={url("/")}>Tony Lin</a> / work / valops</span>
+    <h1>valops</h1>
+    <p class="lede">Modeling Valorant Champions Shanghai — win probabilities, matchups and player stats for all sixteen teams, updated as the tournament played out.</p>
+  </header>
+
+  <dl class="cs-meta in" style="--i:1">
+    <div><dt>Year</dt><dd>2026</dd></div>
+    <div><dt>Role</dt><dd>Design &amp; engineering</dd></div>
+    <div><dt>Live</dt><dd><a class="u" href="https://mythiipanda.github.io/valops/" target="_blank" rel="noreferrer">mythiipanda.github.io/valops</a></dd></div>
+  </dl>
+
+  <!-- 1 · work showcase -->
+  <section class="cs-section in" style="--i:2" aria-labelledby="cs-show">
+    <h2 id="cs-show">The work</h2>
+    <figure class="cs-media">
+      <Image
+        src={shot}
+        alt="valops — title odds for Champions Shanghai, with LOUD favored at 25.7%"
+        widths={[480, 768, 1024, 1440]}
+        sizes="(max-width: 1024px) calc(100vw - 48px), 976px"
+        width={976}
+        loading="eager"
+        decoding="async"
+      />
+      <figcaption>Title odds on the eve of playoffs — LOUD favored at 25.7%, NRG close behind at 24.0%.</figcaption>
+    </figure>
+    <div class="body">
+      <p class="ph">Embed the live prototype or a short looping video of the core interaction here — the showcase slot is the first thing a recruiter sees. Videos lazy-load: add <code>loading="lazy" preload="none"</code> and a poster frame.</p>
+    </div>
+    <div class="media-frame" role="img" aria-label="Placeholder for a prototype embed or video">prototype / video — drop the embed here</div>
+  </section>
+
+  <!-- 2 · key product decisions -->
+  <section class="cs-section" aria-labelledby="cs-decisions">
+    <h2 id="cs-decisions">Key decisions</h2>
+    <ul class="decisions">
+      <li>
+        <b>Odds first, everything else second</b>
+        <span>The homepage answers one question — who wins — before offering odds, matchup, record, group and player-stat views as tabs. A reader never has to hunt for the headline number.</span>
+      </li>
+      <li>
+        <b class="ph">A decision you made and why — the reasoning is the point, not the feature</b>
+        <span class="ph">Two or three sentences: the alternatives you rejected, the constraint that decided it, what you would do differently.</span>
+      </li>
+      <li>
+        <b class="ph">A decision you made and why</b>
+        <span class="ph">Two or three sentences of reasoning.</span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- 3 · research & ideation -->
+  <section class="cs-section" aria-labelledby="cs-process">
+    <h2 id="cs-process">Process</h2>
+    <div class="body">
+      <p class="ph">How the model works: the rating system behind the win probabilities, where the match data comes from, and how often it recomputes. Diagrams beat paragraphs here — one clean figure is worth three sections of text.</p>
+      <p class="ph">What you tried first, what broke, what the iterations looked like. Early sketches or screenshots of dead ends are gold in this section.</p>
+    </div>
+    <figure class="cs-media">
+      <div class="media-frame" role="img" aria-label="Placeholder for a diagram of the modeling pipeline">diagram — modeling pipeline, data flow, or iteration history</div>
+      <figcaption class="ph">Caption every figure: what it shows and why it matters, in one line.</figcaption>
+    </figure>
+  </section>
+
+  <!-- 4 · reflections -->
+  <section class="cs-section" aria-labelledby="cs-reflections">
+    <h2 id="cs-reflections">Reflections</h2>
+    <ol class="refs">
+      <li><p class="ph">A genuine reflection — what building this taught you that you did not expect. Specific beats general: name the moment, not the lesson category.</p></li>
+      <li><p class="ph">What you would do differently if you started over. Honesty here reads as seniority.</p></li>
+      <li><p class="ph">Where this project is going next, or what it led you to build.</p></li>
+    </ol>
+  </section>
+
+  <div class="next-up">
+    <a class="u" href={url("/")}>← all work</a>
+    <span class="soft"><Victini /></span>
+  </div>
+</Layout>

@@ -80,3 +80,32 @@ export const projects: Project[] = [
     thumb: '/thumbs/snaeks.png',
   },
 ];
+export interface PlaygroundEntry {
+  name: string;
+  what: string;
+  tag: string;
+  url?: string;
+  glyph?: string;
+  placeholder?: boolean;
+}
+
+export const playground: PlaygroundEntry[] = [
+  {
+    name: 'Victini, the mascot',
+    what: 'The sprite on this site. Tilts toward your cursor, lights up when you say hi.',
+    tag: 'micro-interaction · this page',
+    glyph: '/victini-happy.png',
+  },
+  {
+    name: 'Champions Shanghai model',
+    what: 'Elo-style win probabilities for every Valorant Champions team, recomputed nightly.',
+    tag: 'from valops',
+    url: 'https://mythiipanda.github.io/valops/',
+  },
+  {
+    name: 'Playground entry',
+    what: 'A small experiment, sketch or prototype built in free time.',
+    tag: 'placeholder — swap in your own',
+    placeholder: true,
+  },
+];

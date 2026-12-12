@@ -1,0 +1,24 @@
+---
+import { playground } from "../content";
+import { url } from "../lib/url";
+---
+<section class="block in" id="playground" style="--i:4" aria-labelledby="h-play">
+  <h2 class="label" id="h-play">Playground <span class="count">things made in free time</span></h2>
+  <div class="playgrid">
+    {playground.map((t) => {
+      const inner = (
+        <>
+          {t.glyph && <img class="glyph" src={url(t.glyph)} alt="" width="28" height="28" loading="lazy" decoding="async" />}
+          <span class="t-name">{t.placeholder ? <span class="soft">{t.name}</span> : t.name}</span>
+          <span class="t-what">{t.what}</span>
+          <span class="t-tag">{t.tag}</span>
+        </>
+      );
+      return t.url && !t.placeholder ? (
+        <a class="tile" href={t.url} target="_blank" rel="noreferrer">{inner}</a>
+      ) : (
+        <div class:list={["tile", { ph: t.placeholder }]}>{inner}</div>
+      );
+    })}
+  </div>
+</section>

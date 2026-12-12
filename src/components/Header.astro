@@ -1,7 +1,17 @@
 ---
 import Victini from "./Victini.astro";
+import { profile } from "../content";
 ---
-<header class="in tight" style="--i:0">
-  <Victini />
-  <h1>Tony Lin</h1>
+<header class="masthead in" style="--i:0">
+  <div class="who">
+    <Victini />
+    <h1>{profile.name}</h1>
+    <p class="role">{profile.school}</p>
+  </div>
+  <nav class="top" aria-label="Sections">
+    <a class="u" href="#work">Work</a>
+    <a class="u" href="#experience">Experience</a>
+    <a class="u" href="#playground">Playground</a>
+    <a class="u" href="#contact">Contact</a>
+  </nav>
 </header>

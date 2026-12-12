@@ -1,12 +1,12 @@
 ---
 import { experience } from "../content";
 ---
-<section class="in" style="--i:2" aria-labelledby="h-exp">
-  <h2 id="h-exp">Experience</h2>
+<section class="block in" id="experience" style="--i:3" aria-labelledby="h-exp">
+  <h2 class="label" id="h-exp">Experience</h2>
   <ul class="rows">
     {experience.map((e) => (
       <li class="row">
-        <span class="name">{e.role} · {e.org}</span>
+        <span class="name">{e.role} <span class="org">· {e.org}</span></span>
         <span class="meta">{e.dates}</span>
         <span class="what">{e.detail}</span>
       </li>
