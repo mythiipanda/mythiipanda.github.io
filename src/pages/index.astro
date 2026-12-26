@@ -1,15 +1,13 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import Header from "../components/Header.astro";
-import Intro from "../components/Intro.astro";
-import Experience from "../components/Experience.astro";
+import Base from "../layouts/Base.astro";
+import Profile from "../components/Profile.astro";
 import Projects from "../components/Projects.astro";
-import Contact from "../components/Contact.astro";
+import Experience from "../components/Experience.astro";
 ---
-<Layout title="Tony Lin" description="Tony Lin. UVA CS student working on AI evals and agents. From Northern Virginia.">
-  <Header />
-  <Intro />
-  <Experience />
-  <Projects />
-  <Contact />
-</Layout>
+<Base>
+  <Profile />
+  <div class="work">
+    <Projects />
+    <Experience />
+  </div>
+</Base>

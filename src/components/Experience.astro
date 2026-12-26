@@ -1,15 +1,36 @@
 ---
 import { experience } from "../content";
 ---
-<section class="in" style="--i:2" aria-labelledby="h-exp">
-  <h2 id="h-exp">Experience</h2>
-  <ul class="rows">
-    {experience.map((e) => (
-      <li class="row">
-        <span class="name">{e.role} · {e.org}</span>
-        <span class="meta">{e.dates}</span>
-        <span class="what">{e.detail}</span>
+<section aria-labelledby="experience">
+  <h2 id="experience">Experience</h2>
+  <ul>
+    {experience.map(({org, role, when, detail}) => (
+      <li>
+        <h3>{org}</h3>
+        <span class="role">{role}</span>
+        <span class="when">{when}</span>
+        <p>{detail}</p>
       </li>
     ))}
   </ul>
 </section>
+<style>
+  li {
+    display: grid;
+    grid-template-columns: max-content 1fr auto;
+    column-gap: 12px;
+    padding-block: 15px;
+    align-items: baseline;
+  }
+  .role, .when { font-size: 14px; color: var(--gray); line-height: 1.5 }
+  .when { white-space: nowrap; font-variant-numeric: tabular-nums }
+  p { grid-column: 1/-1 }
+  @container (max-width: 366px) {
+    li { column-gap: 8px }
+    .role, .when { font-size: 13px }
+  }
+  @container (max-width: 306px) {
+    li { column-gap: 6px }
+    h3 { font-size: 14px }
+  }
+</style>

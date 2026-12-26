@@ -1,0 +1,33 @@
+---
+import { url } from "../lib/url";
+import Contact from "./Contact.astro";
+---
+<header>
+  <h1>Tony Lin <img class="mascot" src={url("/victini-hopeful.png")} width="30" height="40" alt="" /></h1>
+  <p>I’m from Northern Virginia and study computer science and math at the University of Virginia.</p>
+  <p>I build and evaluate AI agents.</p>
+  <p>In my free time, I’m hardstuck
+    <span class="hobby"><img class="rank" src={url("/logos/ascendant1.png")} alt="" width="20" height="20" />Ascendant 1</span>
+    in <span class="hobby"><img src={url("/logos/valorant.svg")} alt="" width="14" height="14" />Valorant</span>,
+    playing <span class="hobby"><img src={url("/logos/chessdotcom.svg")} alt="" width="14" height="14" />chess</span>,
+    or rewatching <i>The Apothecary Diaries</i>.</p>
+  <Contact />
+  <p class="available">I’m looking for a software engineering internship for summer 2027.</p>
+</header>
+<style>
+  h1 { display:flex; align-items:center; gap:10px; font-size:22px; line-height:26px; letter-spacing:-.035em; font-weight:570 }
+  .mascot { object-fit:contain; margin-block:-9px -5px }
+  @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+    .mascot { transform-origin: 50% 78%; transition: transform 220ms var(--ease) }
+    .mascot:hover { transform: translateY(-2px) rotate(6deg) }
+  }
+  p { margin-top:20px; max-width:490px }
+  p+p { margin-top:12px }
+  .hobby { white-space:nowrap }
+  .hobby img { vertical-align:-1.5px; margin-right:3px }
+  .hobby .rank { vertical-align:-4.5px; margin-inline:-2px 1px }
+  .available { margin-top:16px; color:var(--gray); font-size:14px; line-height:1.5 }
+  @media (min-width:700px) and (min-height:630px) {
+    header { position:sticky; top:50px }
+  }
+</style>

@@ -1,29 +1,23 @@
-# Portfolio
+# Tony Lin
 
-Tony Lin's portfolio. Astro 5, static output, no client framework.
+Personal site built with Astro and Geist. The production build is a static page. The email copy button is the only control that needs JavaScript.
 
-## Structure
+## Development
 
-```
-astro.config.mjs        base path from BASE_PATH (empty = domain root)
-src/
-  content.ts            all copy, carried over verbatim from the original site
-  lib/url.ts            prefixes public/ paths with the deploy base
-  layouts/Layout.astro  head, font, global stylesheet, client script
-  pages/index.astro     page: composes the components below
-  components/           Header, Victini, Intro, Experience, Projects, Contact
-  scripts/v2.ts         client behavior (thumbnail follow, Victini, copy email)
-  styles/v2.css         design tokens (:root) and all styles
-public/                 logos, thumbs, victini art, resume pdf, favicon
-```
+Use Node.js 22 and npm.
 
-## Run
-
-```
-npm install
+```sh
+npm ci
 npm run dev
-BASE_PATH=/portfolio-v2 npm run build   # preview subpath build -> dist/
-npm run build                           # production (domain root)
 ```
+
+Run `npm run build` to write the website to `dist/`. Use `npm run preview` to check that build locally. Set `BASE_PATH` at build time when hosting under a subpath.
+
+## Editing
+
+- Update the bio in `src/components/Profile.astro` and the project, internship and contact details in `src/content.ts`.
+- Project screenshots live in `src/assets/`. Each project pairs a resting image with a detail view for pointer hover or keyboard focus. On a phone the whole row opens the project in one tap.
+- Replace `public/Tony_Lin_resume.pdf` to update the résumé without changing the link.
+- Shared type, spacing and motion are in `src/styles/base.css`. Components contain their own layout rules. The page stays light and respects the system motion preference.
 
 No design notes or agent files belong in this repo.

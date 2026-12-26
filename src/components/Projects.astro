@@ -1,20 +1,72 @@
 ---
-import { projects as all } from "../content";
-import { url } from "../lib/url";
-const rank = (p: { name: string }) => (p.name === "Dime" ? 1 : 0);
-const projects = [...all].sort((a, b) => rank(b) - rank(a) || Number(b.dates) - Number(a.dates));
+import { Image } from "astro:assets";
+import { projects } from "../content";
 ---
-<section class="in" style="--i:3" aria-labelledby="h-proj">
-  <h2 id="h-proj">Projects</h2>
-  <ul class="rows">
-    {projects.map((p) => (
+<section aria-labelledby="projects">
+  <h2 id="projects">Projects</h2>
+  <ul>
+    {projects.map(({url, name, detail, image, preview, zoom, crop}) => (
       <li>
-        <a class="row" href={p.url} target="_blank" rel="noreferrer" data-thumb={p.thumb && url(p.thumb)}>
-          <span class="name">{p.name}<span class="arrow" aria-hidden="true">↗</span></span>
-          <span class="meta">{p.dates}</span>
-          <span class="what">{p.blurb}</span>
+        <a href={url}>
+          <div>
+            <h3><span>{name}</span></h3>
+            <p>{detail}</p>
+          </div>
+          <div class="screen" style={`--zoom:${zoom};--origin:${crop}`}>
+            <Image src={image} alt="" width={480} format="webp" quality={88} loading="eager" />
+            <Image class="detail" src={preview} alt="" width={480} format="webp" quality={87} loading="eager" fetchpriority="low" />
+          </div>
         </a>
       </li>
     ))}
   </ul>
 </section>
+<style>
+  a {
+    display: grid;
+    align-items: center;
+    grid-template-columns: minmax(0, 1fr) clamp(100px, 24%, 138px);
+    gap: clamp(16px, 4.8%, 28px);
+    margin-inline: -10px;
+    padding: 15px 10px;
+    border-radius: 7px;
+  }
+  h3 span { transition: transform 220ms var(--ease) }
+  h3, p { transition: opacity 160ms var(--ease) }
+  .screen {
+    position: relative;
+    aspect-ratio: 1.67;
+    overflow: hidden;
+    border-radius: 6px;
+    background: var(--wash);
+    transition: transform 220ms var(--ease), opacity 160ms var(--ease);
+  }
+  .screen::after { content:""; position:absolute; inset:0; border-radius:inherit; box-shadow:inset 0 0 0 1px #7774 }
+  img { display:block; width:100%; height:100%; object-fit:cover }
+  img:first-child { object-position:center top; transform:scale(var(--zoom)); transform-origin:var(--origin) }
+  .detail {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transform: scale(.96);
+    transition: transform 220ms var(--ease), opacity 160ms var(--ease);
+  }
+  a:focus-visible .detail { opacity: 1; transform: none }
+  ul:has(:focus-visible) :is(.detail, .screen, h3, h3 span, p) { transition: none }
+  @media (hover: hover) and (pointer: fine) {
+    ul:not(:has(:focus-visible)) a:hover h3 span { transform: translateX(4px) }
+    ul:not(:has(:focus-visible)) a:hover .detail { transform: none; opacity: 1 }
+    ul:not(:has(:focus-visible)) a:hover:not(:active) .screen { transform: translateY(-2px) }
+    ul:hover:not(:focus-within) a:not(:hover) .screen { opacity: .38 }
+    ul:hover:not(:focus-within) a:not(:hover) h3 { opacity: .65 }
+    ul:hover:not(:focus-within) a:not(:hover) p { opacity: .91 }
+  }
+  a:active:not(:focus-visible) .screen { transform: scale(.975); transition-duration: 100ms }
+  @media (prefers-reduced-motion: reduce) {
+    a .detail { transform: none }
+  }
+  @media(max-width:479px) {
+    a { grid-template-columns:minmax(0,1fr) 26%; gap:14px }
+    .screen { aspect-ratio:1.5 }
+  }
+</style>

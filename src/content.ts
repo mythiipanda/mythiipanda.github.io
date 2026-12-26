@@ -1,82 +1,75 @@
-export interface Experience {
-  org: string;
-  role: string;
-  dates: string;
-  detail: string;
-}
+import dime from "./assets/cover.png";
+import valops from "./assets/ascent.jpg";
+import til from "./assets/til.png";
+import snaek from "./assets/skins.png";
+import trade from "./assets/dime-trade.png";
+import matchup from "./assets/matchup.png";
+import research from "./assets/research.png";
+import calculator from "./assets/snaek-trade.jpg";
 
-export interface Project {
-  name: string;
-  url?: string;
-  linkLabel?: string;
-  dates: string;
-  blurb: string;
-  thumb?: string;
-}
-
-export const profile = {
-  name: 'Tony Lin',
-  school: 'cs + math @ uva',
-  email: 'hpm3ep@virginia.edu',
-  github: 'https://github.com/mythiipanda',
-  linkedin: 'https://www.linkedin.com/in/tonyylin/',
-  resumePath: '/Tony_Lin_resume.pdf',
-  now: 'I like building whatever is in my head. Open to Summer 2027 internships.',
+export const contact = {
+  email: "hpm3ep@virginia.edu",
+  github: "https://github.com/mythiipanda",
+  linkedin: "https://www.linkedin.com/in/tonyylin/",
+  resume: "/Tony_Lin_resume.pdf",
 };
 
-export const bio: string[] = [
-  'I’m Tony. I’m from Northern Virginia and I study Computer Science and Math at the University of Virginia.',
-  'I work on AI evals and agents.',
+export const projects = [
+  {
+    name: "Dime",
+    url: "https://mythiipanda.github.io/dime/",
+    detail: "An NBA agent that simulates trades and shows how each team’s payroll changes.",
+    image: dime,
+    preview: trade,
+    crop: "50% 0%",
+    zoom: 1,
+  },
+  {
+    name: "VALOPS",
+    url: "https://mythiipanda.github.io/valops/",
+    detail: "Match predictions and map comparisons for Valorant Champions Shanghai.",
+    image: valops,
+    preview: matchup,
+    crop: "50% 50%",
+    zoom: 1,
+  },
+  {
+    name: "TDILEARNED",
+    url: "https://til-seven.vercel.app/",
+    detail: "A research agent that turns a topic into an interactive mind map with citations.",
+    image: til,
+    preview: research,
+    crop: "50% 62%",
+    zoom: 1.2,
+  },
+  {
+    name: "Snaek’s Value List",
+    url: "https://snaekvaluelist.netlify.app/skins",
+    detail: "A Counter Blox price guide and trade calculator used by 1,000 players each month.",
+    image: snaek,
+    preview: calculator,
+    crop: "50% 80%",
+    zoom: 1.47,
+  },
 ];
 
-export const experience: Experience[] = [
+export const experience = [
   {
-    org: 'Humana',
-    role: 'Enterprise AI Intern',
-    dates: 'Summer 2026',
-    detail: 'Built an eval framework for a healthcare compliance AI system.',
+    org: "Humana",
+    role: "Enterprise AI Intern",
+    when: "Summer 2026",
+    detail: "Built an eval framework for a healthcare compliance AI system.",
   },
   {
-    org: 'NIST',
-    role: 'AI/ML Intern',
-    dates: 'Summer 2025',
-    detail: 'Built a RAG pipeline for an internal helpdesk agent.',
+    org: "NIST",
+    role: "AI/ML Intern",
+    when: "Summer 2025",
+    detail: "Built a RAG pipeline for an internal helpdesk agent.",
   },
   {
-    org: 'ML@UVA × LMI',
-    role: 'ML Evaluation Intern',
-    dates: 'Winter 2024',
-    detail: 'Benchmarked RAG architectures over government documents.',
-  },
-];
-
-export const projects: Project[] = [
-  {
-    name: 'valops',
-    url: 'https://mythiipanda.github.io/valops/',
-    dates: '2026',
-    blurb: 'Modeling Valorant Champions Shanghai.',
-    thumb: '/thumbs/valops.png',
-  },
-  {
-    name: 'TDILEARNED',
-    url: 'https://til-seven.vercel.app/',
-    dates: '2026',
-    blurb: 'Built an AI-powered interactive research tool.',
-    thumb: '/thumbs/tdilearned.png',
-  },
-  {
-    name: 'Dime',
-    url: 'https://mythiipanda.github.io/dime/',
-    dates: '2026',
-    blurb: 'Built an AI agent for NBA analytics.',
-    thumb: '/thumbs/dime.png',
-  },
-  {
-    name: 'Snaek’s Value List',
-    url: 'https://snaekvaluelist.netlify.app/',
-    dates: '2026',
-    blurb: 'Built a value-tracking platform for a Roblox trading community.',
-    thumb: '/thumbs/snaeks.png',
+    org: "ML@UVA × LMI",
+    role: "ML Evaluation Intern",
+    when: "2024–25",
+    detail: "Benchmarked RAG architectures over government documents.",
   },
 ];

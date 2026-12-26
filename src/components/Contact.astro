@@ -1,14 +1,49 @@
 ---
-import { profile } from "../content";
+import { contact } from "../content";
 import { url } from "../lib/url";
 ---
-<section class="contact in" style="--i:4" aria-labelledby="h-con">
-  <h2 id="h-con">Contact</h2>
-  <p>
-    <a class="u" href={"mailto:" + profile.email}>{profile.email}</a>
-    <button class="copy" id="copy-email" type="button" data-email={profile.email}>(copy)</button>
-  </p>
-  <p>
-    Find me on <a class="u" href={profile.github} target="_blank" rel="noreferrer">GitHub</a> · <a class="u" href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a> · <a class="u" href={url(profile.resumePath)}>Resume</a>.
-  </p>
-</section>
+<nav aria-label="Contact and résumé">
+  <div class="email">
+    <a id="address" href={`mailto:${contact.email}`}>{contact.email}</a>
+    <button type="button" id="copy" aria-label="Copy email address" hidden><span role="status">Copy</span></button>
+  </div>
+  <a href={contact.github}>GitHub</a>
+  <a href={contact.linkedin}>LinkedIn</a>
+  <a href={url(contact.resume)}>Résumé</a>
+</nav>
+<style>
+  nav { display:flex; flex-wrap:wrap; gap:0 16px; margin-top:16px; font-size:14px }
+  .email { display:flex; align-items:center; column-gap:6px; flex-basis:100% }
+  a, button { display:inline-flex; align-items:center; min-height:32px; white-space:nowrap; transition:transform 160ms var(--ease) }
+  button { min-width:52px; padding:0 4px; font:inherit; font-size:13px; letter-spacing:inherit; background:none; border:none; cursor:pointer; color:var(--gray) }
+  button[hidden] { display:none }
+  @media (hover:hover) and (pointer:fine) {
+    button:hover { color:var(--ink) }
+  }
+  a:active, button:active { transform:translateY(1px); transition-duration:100ms }
+  :focus-visible { transition:none }
+  :focus-visible:active { transform:none }
+  @media (pointer:coarse) {
+    a,button { min-height:44px }
+    nav { margin-top:12px }
+  }
+</style>
+<script>
+  const copy = document.querySelector<HTMLButtonElement>("#copy")!;
+  const address = document.getElementById("address")!;
+  const status = copy.querySelector("span")!;
+  let reset: ReturnType<typeof setTimeout>;
+  copy.hidden = false;
+  copy.addEventListener("click", async () => {
+    clearTimeout(reset);
+    try {
+      await navigator.clipboard.writeText(address.innerText);
+      status.textContent = "Copied";
+    } catch {
+      const selection = window.getSelection();
+      selection?.selectAllChildren(address);
+      status.textContent = selection?.toString() === address.innerText ? "Selected" : "Copy";
+    }
+    reset = setTimeout(() => { status.textContent = "Copy" }, 1800);
+  });
+</script>
