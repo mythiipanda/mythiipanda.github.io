@@ -1,20 +1,14 @@
 ---
 import { experience } from "../content";
-import { url } from "../lib/url";
 ---
-<section aria-labelledby="h-exp">
+<section class="in" style="--i:2" aria-labelledby="h-exp">
   <h2 id="h-exp">Experience</h2>
-  <ul class="experience">
-    {experience.map((job) => (
-      <li>
-        <div class="brand"><img src={url(job.logo)} alt="" /></div>
-        <div>
-          <div class="job">
-            <h3>{job.org}<span>{job.role}</span></h3>
-            <span class="dates">{job.dates}</span>
-          </div>
-          <p>{job.detail}</p>
-        </div>
+  <ul class="rows">
+    {experience.map((e) => (
+      <li class="row">
+        <span class="name">{e.role} · {e.org}</span>
+        <span class="meta">{e.dates}</span>
+        <span class="what">{e.detail}</span>
       </li>
     ))}
   </ul>

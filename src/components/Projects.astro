@@ -1,48 +1,18 @@
 ---
-import grid from "@phosphor-icons/core/assets/regular/squares-four.svg?raw";
-import list from "@phosphor-icons/core/assets/regular/list-bullets.svg?raw";
-import arrow from "@phosphor-icons/core/assets/regular/arrow-up-right.svg?raw";
-import jokic from "../../apps/dime-variants/public/headshots/jokic.png";
-import tatum from "../../apps/dime-variants/public/headshots/tatum.png";
-import curry from "../../apps/dime-variants/public/headshots/curry.png";
-import { projects } from "../content";
+import { projects as all } from "../content";
 import { url } from "../lib/url";
+const rank = (p: { name: string }) => (p.name === "Dime" ? 1 : 0);
+const projects = [...all].sort((a, b) => rank(b) - rank(a) || Number(b.dates) - Number(a.dates));
 ---
-<section id="projects" aria-labelledby="h-proj">
-  <div class="section-heading">
-    <h2 id="h-proj">Projects</h2>
-    <div class="views" role="group" aria-label="Project layout" hidden>
-      <button type="button" value="gallery" aria-pressed="true" aria-label="Gallery view" title="Gallery view">
-        <span class="icon" aria-hidden="true" set:html={grid} />
-      </button>
-      <button type="button" value="list" aria-pressed="false" aria-label="List view" title="List view">
-        <span class="icon" aria-hidden="true" set:html={list} />
-      </button>
-    </div>
-  </div>
-  <ul class="projects">
-    {projects.map((project) => (
+<section class="in" style="--i:3" aria-labelledby="h-proj">
+  <h2 id="h-proj">Projects</h2>
+  <ul class="rows">
+    {projects.map((p) => (
       <li>
-        <a href={project.url} target="_blank" rel="noreferrer">
-          {project.id === "dime" && (
-            <div class="cover dime" aria-hidden="true">
-              <b>dime</b>
-              {[jokic, tatum, curry].map(player => <img src={player.src} alt="" />)}
-            </div>
-          )}
-          {project.id === "valops" && (
-            <div class="cover valops" aria-hidden="true">
-              <img src={url("/thumbs/ascent.jpg")} alt="" />
-              <b><img src={url("/logos/valorant.svg")} alt="" />VALOPS</b>
-            </div>
-          )}
-          <h3>
-            {project.id === "til" && <span class="monogram" aria-hidden="true">TDI</span>}
-            {project.id === "snaek" && <img src={url("/logos/snaek.webp")} alt="" />}
-            {project.name}
-            <span class="icon" aria-hidden="true" set:html={arrow} />
-          </h3>
-          <p>{project.blurb}</p>
+        <a class="row" href={p.url} target="_blank" rel="noreferrer" data-thumb={p.thumb && url(p.thumb)}>
+          <span class="name">{p.name}<span class="arrow" aria-hidden="true">↗</span></span>
+          <span class="meta">{p.dates}</span>
+          <span class="what">{p.blurb}</span>
         </a>
       </li>
     ))}

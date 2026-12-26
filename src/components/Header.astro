@@ -1,25 +1,7 @@
 ---
-import github from "@phosphor-icons/core/assets/regular/github-logo.svg?raw";
-import file from "@phosphor-icons/core/assets/regular/file-text.svg?raw";
-import mail from "@phosphor-icons/core/assets/regular/envelope-simple.svg?raw";
-import { profile } from "../content";
-import { url } from "../lib/url";
 import Victini from "./Victini.astro";
 ---
-<header class="heading">
-  <div class="name">
-    <h1>{profile.name}</h1>
-    <Victini />
-  </div>
-  <nav class="social" aria-label="Contact">
-    <a href={profile.github} target="_blank" rel="noreferrer">
-      <span class="icon" aria-hidden="true" set:html={github} />GitHub
-    </a>
-    <a href={url(profile.resumePath)} target="_blank" rel="noreferrer">
-      <span class="icon" aria-hidden="true" set:html={file} />Résumé
-    </a>
-    <a class="email" href={`mailto:${profile.email}`}>
-      <span class="icon" aria-hidden="true" set:html={mail} />Email me
-    </a>
-  </nav>
+<header class="in tight" style="--i:0">
+  <Victini />
+  <h1>Tony Lin</h1>
 </header>
