@@ -1,5 +1,7 @@
 ---
-import "@fontsource-variable/geist";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/newsreader";
+import "@fontsource-variable/newsreader/wght-italic.css";
 import "../styles/v2.css";
 
 interface Props {
@@ -14,7 +16,7 @@ import { url } from "../lib/url";
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)" />
+    <meta name="theme-color" content="#fbfbfb" media="(prefers-color-scheme:light)" />
     <meta name="theme-color" content="#0e0e0e" media="(prefers-color-scheme:dark)" />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -26,8 +28,6 @@ import { url } from "../lib/url";
     <main>
       <slot />
     </main>
-    <img id="peek" alt="" aria-hidden="true" />
-    <div id="toast" role="status" aria-live="polite"></div>
     <script>
       import "../scripts/v2.ts";
     </script>
