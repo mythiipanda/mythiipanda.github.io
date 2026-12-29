@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://mythiipanda.github.io/sitemap.xml

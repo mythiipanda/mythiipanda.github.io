@@ -10,3 +10,4 @@ out/
 next-env.d.ts
 .agents/
 skills-lock.json
+.ui-review/

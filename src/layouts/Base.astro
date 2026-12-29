@@ -1,6 +1,7 @@
 ---
 import { url } from "../lib/url";
 import "../styles/base.css";
+const canonical = new URL(Astro.url.pathname, Astro.site);
 const description = "Tony Lin studies computer science and math at UVA. His work focuses on AI agents and evaluation.";
 ---
 <!doctype html>
@@ -12,8 +13,16 @@ const description = "Tony Lin studies computer science and math at UVA. His work
     <meta name="color-scheme" content="only light" />
     <title>Tony Lin</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
     <meta property="og:title" content="Tony Lin" />
     <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL("social.png", canonical)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Tony Lin’s portfolio featuring Dime, VALOPS, TDILEARNED and Snaek’s Value List." />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href={url("/favicon.svg")} />
   </head>
   <body><main><slot /></main></body>

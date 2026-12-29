@@ -1,6 +1,6 @@
 # Tony Lin
 
-Personal site built with Astro and Geist. The production build is a static page. The email copy button is the only control that needs JavaScript.
+[mythiipanda.github.io](https://mythiipanda.github.io/) is my personal site, built with Astro and Geist. The production build is a static page. The email copy button is the only control that needs JavaScript.
 
 ## Development
 
@@ -20,4 +20,4 @@ Run `npm run build` to write the website to `dist/`. Use `npm run preview` to ch
 - Replace `public/Tony_Lin_resume.pdf` to update the résumé without changing the link.
 - Shared type, spacing and motion are in `src/styles/base.css`. Components contain their own layout rules. The page stays light and respects the system motion preference.
 
-No design notes or agent files belong in this repo.
+GitHub Pages publishes the Astro build on pushes to `main`. [Dime](https://github.com/mythiipanda/dime/tree/main/site) and [VALOPS](https://github.com/mythiipanda/valops) publish from their own repositories.
